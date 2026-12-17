@@ -16,7 +16,7 @@ Columns: date | artist | album | rating
 - 2026-03 | | Birthday potpourri
 - 2026-03 | Modest Mussorgsky | Pictures at an Exhibition
 - 2026-02-13 | Geese | Getting Killed | 5
-- 2026-02-01 | Floating Points, Pharoah Sanders & LSO | Promises
+- 2026-02-01 | Floating Points, Pharoah Sanders & LSO | Promises | 5
 - 2026-01 | RÜFÜS DU SOL | Bloom
 - 2026-01 | Radiohead | In Rainbows
 - 2026-01 | Massive Attack | Mezzanine | 5
