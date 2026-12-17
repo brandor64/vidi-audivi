@@ -14,7 +14,7 @@ Columns: date | title | platform | status | rating
 - 2026 | Keeper | Xbox
 - 2026 | Sledding Game | Xbox
 - 2026 | Subnautica 2 | Xbox
-- 2026 | Minishoot' Adventures | Xbox
+- 2026 | Minishoot' Adventures | Xbox | | 4
 - 2026 | Broforce | Xbox
 - 2026 | Deep Rock Galactic | Xbox
 - 2026 | Stray | Xbox
