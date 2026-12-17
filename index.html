@@ -15,7 +15,7 @@
    TYPE Familjen Grotesk 700 for titles and figures + Inter for text
    LAYOUT title and year tabs across the top, strip full width beneath, then filters and the month-by-month list; phone stacks the same order */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1014);--ink:light-dark(#111216,#ecebe6);--mute:light-dark(#5d6068,#a3a39c);--line:light-dark(#e3e3e0,#2a2b31);--panel:light-dark(#f5f4f0,#17181d);
---movies:light-dark(#d62828,#ff5c5c);--shibuya:light-dark(#3a35c9,#8a86ff);--concerts:light-dark(#c2187a,#ff6bbd);--games:light-dark(#11865a,#3fd29a);--music:light-dark(#e06a00,#ffa142);--tv:light-dark(#0b7a94,#4cc5e0);--comics:light-dark(#8a6a00,#e3bd3c);--other:light-dark(#6b6f78,#9da1aa)}
+--movies:light-dark(#d62828,#ff5c5c);--shibuya:light-dark(#3a35c9,#8a86ff);--concerts:light-dark(#c2187a,#ff6bbd);--videogames:light-dark(#11865a,#3fd29a);--boardgames:light-dark(#8f4a1e,#e09a6a);--music:light-dark(#e06a00,#ffa142);--tv:light-dark(#0b7a94,#4cc5e0);--comics:light-dark(#8a6a00,#e3bd3c);--other:light-dark(#6b6f78,#9da1aa)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -36,10 +36,10 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .tot b{display:block;font:700 clamp(26px,3.4vw,36px)/1 "Familjen Grotesk",sans-serif}
 .tot span{color:var(--mute);font-size:14px}
 .strip{margin-top:18px;border-top:2px solid var(--ink)}
-.row{display:grid;grid-template-columns:8.5em repeat(12,minmax(0,1fr)) 3em;align-items:center;border-bottom:1px solid var(--line);min-height:46px}
+.row{display:grid;grid-template-columns:9em repeat(12,minmax(0,1fr)) 3em;align-items:center;border-bottom:1px solid var(--line);min-height:46px}
 .row.head{min-height:30px;color:var(--mute);font-size:13px}
 .row.head div{text-align:center}
-.lab{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;line-height:1.2;padding-right:4px}
 .sw{width:12px;height:12px;border-radius:3px;flex:none;background:var(--c)}
 .cell{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:3px;padding:6px 2px;border-left:1px solid var(--line);min-height:46px}
 .tick{width:9px;height:18px;border-radius:2px;background:var(--c);border:0;padding:0;min-height:0;cursor:pointer}
@@ -104,7 +104,7 @@ pre{background:var(--panel);padding:12px 14px;border-radius:8px;font-size:13px;o
 <main class="band"><div class="wrap" id="list"></div></main>
 <footer class="band"><div>
   <h2>Load your own files</h2>
-  <p>Pick your tracker files, one per domain, named after it (movies, tv, music, games, comics, concerts, shibuya). Markdown, YAML or CSV all work, and any other name becomes its own domain. Files stay in this browser and are not uploaded.</p>
+  <p>Pick your tracker files, one per domain, named after it (movies, tv, music, videogames, boardgames, comics, concerts, shibuya). Markdown, YAML or CSV all work, and any other name becomes its own domain. Files stay in this browser and are not uploaded.</p>
   <span class="btn file">Choose files<input id="files" type="file" accept=".md,.markdown,.txt,.yaml,.yml,.csv" multiple></span>
   <button id="reset" type="button" style="margin-left:6px">Back to the tracker</button>
   <p class="src" id="srcline">Loading…</p>
@@ -119,7 +119,7 @@ pre{background:var(--panel);padding:12px 14px;border-radius:8px;font-size:13px;o
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <script>
 {
-const DOM={movies:'Movies',tv:'TV',shibuya:'Shibuya sessions',concerts:'Concerts',games:'Games',music:'Albums',comics:'Comics'};
+const DOM={movies:'Movies',tv:'TV',shibuya:'Shibuya sessions',concerts:'Concerts',videogames:'Video games',boardgames:'Board games',music:'Albums',comics:'Comics'};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
@@ -187,7 +187,7 @@ function toEntries(dom,name,text){
 }
 
 let all=[],year=null,doms=new Set(),q='',sort='desc',best=false;
-function load(files){all=[];for(const[f,v]of Object.entries(files)){const k=f.replace(/\.[^.]+$/,'').toLowerCase().trim().replace(/\s+/g,'-');all.push(...toEntries(k=='albums'?'music':k,f,v))}
+function load(files){all=[];for(const[f,v]of Object.entries(files)){const k=f.replace(/\.[^.]+$/,'').toLowerCase().trim().replace(/\s+/g,'-');all.push(...toEntries({albums:'music',games:'videogames','video-games':'videogames','board-games':'boardgames'}[k]||k,f,v))}
   const ys=[...new Set(all.map(e=>e.y))].sort((a,b)=>b-a);
   if(!ys.includes(year))year=ys[0]??new Date().getFullYear();
   doms=new Set();render()}
