@@ -78,19 +78,12 @@ li.flash{outline:3px solid var(--c)}
 .tile .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 7px;font-size:14px;color:#fff;background:linear-gradient(transparent,rgb(0 0 0/.78))}
 .best li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c);pointer-events:none}
 .tile:focus-visible{outline-offset:-3px}
-/* Round = a record heard at Shibuya; square = an album sleeve */
-.sw.shibuya,.chip .sw.shibuya{border-radius:50%;background:radial-gradient(circle,var(--bg) 0 17%,var(--c) 19%)}
+/* Shibuya sessions carry the venue logo, so they differ from albums at a glance */
 .meta .sw{width:11px;height:11px;display:inline-block;margin-right:5px;vertical-align:-1px}
 .tick.shibuya{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 15%,var(--c) 19%)}
-.best li.shibuya{border-radius:50%}
-.best li.shibuya::after{inset:0;height:auto;border-radius:50%;border:5px solid #17171a;background:radial-gradient(circle,var(--bg) 0 4.5%,#17171a 5.5% 8%,transparent 9%)}
-.tile.shibuya{border-radius:50%;align-items:center;justify-content:center;text-align:center;padding:14% 12% 52%;font-size:15px}
-html.stamp .best li.shibuya{border-radius:8px}
-html.stamp .best li.shibuya::after{inset:auto 0 0;height:4px;border:0;border-radius:0;background:var(--c)}
-html.stamp .tile.shibuya{border-radius:8px;align-items:stretch;justify-content:flex-end;text-align:left;padding:10px;font-size:inherit}
-html.stamp .tile.shibuya::after{content:"";position:absolute;top:5px;right:5px;width:31%;aspect-ratio:1;border-radius:5px;background:url(shibuya.png) center/cover;box-shadow:0 1px 4px rgb(0 0 0/.45)}
-html.stamp .sw.shibuya,html.stamp .chip .sw.shibuya{width:16px;height:16px;border-radius:3px;background:url(shibuya.png) center/cover}
-html.stamp .meta .sw.shibuya{vertical-align:-3px}
+.tile.shibuya::after{content:"";position:absolute;bottom:9px;right:5px;width:31%;aspect-ratio:1;border-radius:5px;background:url(shibuya.png) center/cover;box-shadow:0 1px 4px rgb(0 0 0/.45)}
+.sw.shibuya,.chip .sw.shibuya{width:16px;height:16px;border-radius:3px;background:url(shibuya.png) center/cover}
+.meta .sw.shibuya{vertical-align:-3px}
 .badge{background:var(--c);color:var(--bg);font-weight:600;border-radius:4px;padding:0 6px}
 .empty{padding:40px 0;color:var(--mute)}
 footer.band{border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 48px;font-size:15px}
@@ -140,8 +133,6 @@ pre{background:var(--panel);padding:12px 14px;border-radius:8px;font-size:13px;o
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <script>
 {
-// Trying out: ?look=stamp shows Shibuya sessions as square covers with the venue logo
-if(new URLSearchParams(location.search).get("look")=="stamp")document.documentElement.classList.add("stamp");
 const DOM={movies:'Movies',tv:'TV',shibuya:'Shibuya sessions',concerts:'Concerts',videogames:'Video games',boardgames:'Board games',music:'Albums',comics:'Comics','trips-events':'Trips & events'};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
