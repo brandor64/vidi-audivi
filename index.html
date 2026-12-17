@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Log by Year</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a personal log, calm and dense, made to be skimmed
+   IDEA a record-shop year ledger: one row per domain, each entry a stamped tick in its month
+   PICTURE the year strip: 12 month columns x domain rows, a coloured mark per entry, counts at the row end
+   COLOUR white / near-black ink; one colour per domain (film red, Shibuya indigo, concerts magenta, games green, albums orange)
+   TYPE Familjen Grotesk 700 for titles and figures + Inter for text
+   LAYOUT title and year tabs across the top, strip full width beneath, then filters and the month-by-month list; phone stacks the same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1014);--ink:light-dark(#111216,#ecebe6);--mute:light-dark(#5d6068,#a3a39c);--line:light-dark(#e3e3e0,#2a2b31);--panel:light-dark(#f5f4f0,#17181d);
+--movies:light-dark(#d62828,#ff5c5c);--shibuya:light-dark(#3a35c9,#8a86ff);--concerts:light-dark(#c2187a,#ff6bbd);--games:light-dark(#11865a,#3fd29a);--music:light-dark(#e06a00,#ffa142);--other:light-dark(#6b6f78,#9da1aa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.fig-n{font-family:"Familjen Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:12px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0;text-wrap:balance}
+.sub{color:var(--mute);margin:8px 0 0;max-width:60ch}
+.years{display:flex;flex-wrap:wrap;gap:6px}
+button,.btn{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover,.btn:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,.btn:focus-within{outline:3px solid var(--shibuya);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.totals{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px}
+.tot b{display:block;font:700 clamp(26px,3.4vw,36px)/1 "Familjen Grotesk",sans-serif}
+.tot span{color:var(--mute);font-size:14px}
+.strip{margin-top:18px;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:8.5em repeat(12,minmax(0,1fr)) 3em;align-items:center;border-bottom:1px solid var(--line);min-height:46px}
+.row.head{min-height:30px;color:var(--mute);font-size:13px}
+.row.head div{text-align:center}
+.lab{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw{width:12px;height:12px;border-radius:3px;flex:none;background:var(--c)}
+.cell{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:3px;padding:6px 2px;border-left:1px solid var(--line);min-height:46px}
+.tick{width:9px;height:18px;border-radius:2px;background:var(--c);border:0;padding:0;min-height:0;cursor:pointer}
+.tick:hover{transform:scaleY(1.25)}
+.cnt{text-align:right;font:700 20px "Familjen Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.row.dim{opacity:.28}
+.scroll{overflow-x:auto}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:20px}
+.chip{display:inline-flex;align-items:center;gap:8px}
+.chip .sw{width:10px;height:10px}
+#q{font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);flex:1 1 220px;max-width:340px}
+#sort{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}
+main.band{padding-top:8px}
+.month{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 24px;border-top:1px solid var(--line);padding:18px 0}
+.month h2{font-size:24px;line-height:1.05;margin:2px 0 0}
+.month h2 small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-top:6px;letter-spacing:0}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+li{background:var(--panel);border-radius:10px;padding:12px 14px 12px 16px;position:relative;overflow:hidden}
+li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+li.flash{outline:3px solid var(--c)}
+.t{font-weight:600;line-height:1.3}
+.by{color:var(--mute);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mute);margin-top:6px}
+.meta .d{color:var(--c);font-weight:600}
+.stars{white-space:nowrap;color:var(--ink)}
+.note{font-size:14px;margin-top:6px}
+.empty{padding:40px 0;color:var(--mute)}
+footer.band{border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 48px;font-size:15px}
+footer h2{font-size:22px;margin:0 0 8px}
+pre{background:var(--panel);padding:12px 14px;border-radius:8px;font-size:13px;overflow-x:auto}
+.src{font-size:13px;color:var(--mute);margin-top:10px}
+.file{position:relative;display:inline-flex;align-items:center}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+@media(max-width:700px){.row{grid-template-columns:6.2em repeat(12,minmax(0,1fr)) 2.2em}.lab{font-size:13px}.tick{width:6px;height:14px}.cnt{font-size:16px}}
+@media(max-width:600px){.month{grid-template-columns:1fr}.month h2{margin-bottom:10px}.month h2 small{display:inline;margin-left:8px}ol{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.tick{transition:transform .15s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1 id="title">2026 so far</h1>
+      <p class="sub" id="sub">Everything watched, heard, played and attended, by month.</p>
+    </div>
+    <div class="years" id="years" role="group" aria-label="Year"></div>
+  </div>
+  <div class="totals" id="totals"></div>
+  <div class="scroll"><div class="strip" id="strip" style="min-width:520px"></div></div>
+  <div class="tools">
+    <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <input id="q" type="search" placeholder="Search titles, artists, notes" aria-label="Search">
+    <select id="sort" aria-label="Order"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select>
+  </div>
+</div></header>
+<main class="band"><div class="wrap" id="list"></div></main>
+<footer class="band"><div>
+  <h2>Load your own files</h2>
+  <p>Pick your tracker files, one per domain, named after it (movies, shibuya, concerts, games, music). Markdown, YAML or CSV all work, and any other name becomes its own domain. Files stay in this browser and are not uploaded.</p>
+  <span class="btn file">Choose files<input id="files" type="file" accept=".md,.markdown,.txt,.yaml,.yml,.csv" multiple></span>
+  <button id="reset" type="button" style="margin-left:6px">Back to sample</button>
+  <p class="src" id="srcline">Showing sample entries, not real data.</p>
+</div><div>
+  <h2>File format</h2>
+  <p>A heading per year, then one line per entry: date, title, rating, notes, separated by bars. Only date and title are required; dates may be 2026-03-14, 2026-03 or left to the year heading. Extras like <code>venue: The Fillmore</code> go at the end and show on the card.</p>
+<pre>## 2026
+- 2026-03-14 | Dune: Part Two | 5 | IMAX, second time | director: Denis Villeneuve
+- 2026-04 | Hades II | | Still playing | platform: Xbox</pre>
+  <p class="src">YAML and CSV files work too.</p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script>
+{
+const DOM={movies:'Movies',shibuya:'Shibuya sessions',concerts:'Concerts',games:'Games',music:'Albums'};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const SAMPLE0={
+movies:`date,title,creator,rating,note
+2025-01-18,Nosferatu,Robert Eggers,4,
+2025-02-09,Conclave,Edward Berger,4,
+2025-03-22,Mickey 17,Bong Joon Ho,3,
+2025-04-19,Sinners,Ryan Coogler,5,"Saw it twice, IMAX"
+2025-06-28,F1,Joseph Kosinski,3,
+2025-08-16,Weapons,Zach Cregger,4,
+2025-10-04,One Battle After Another,Paul Thomas Anderson,5,
+2025-12-20,Perfect Days,Wim Wenders,5,Rewatch at home
+2026-01-10,Past Lives,Celine Song,4,Rewatch
+2026-02-21,Paddington in Peru,Dougal Wilson,4,
+2026-04-11,Arrival,Denis Villeneuve,5,
+2026-07-18,Spirited Away,Hayao Miyazaki,5,Anniversary screening
+2026-10-31,The Thing,John Carpenter,4,Halloween double feature`,
+shibuya:`date,title,creator,rating,note
+2025-02-15,Kind of Blue,Miles Davis,5,Full side A on the Klipschorns
+2025-04-12,Pacific Breeze,Various artists,4,City pop night
+2025-06-07,Hejira,Joni Mitchell,5,
+2025-09-13,Selected Ambient Works 85-92,Aphex Twin,4,
+2025-11-08,Promises,Floating Points & Pharoah Sanders,5,
+2026-01-24,Rumours,Fleetwood Mac,4,
+2026-03-28,Kid A,Radiohead,5,Track-by-track with the host
+2026-06-13,Midnight Pretenders,Tomoko Aran,4,
+2026-09-19,A Love Supreme,John Coltrane,5,
+2026-11-21,Music for Airports,Brian Eno,4,`,
+concerts:`date,title,creator,rating,note
+2025-03-08,Khruangbin,,5,
+2025-07-26,Japanese Breakfast,,4,Outdoor amphitheater
+2025-10-18,Bon Iver,,5,
+2026-05-02,Phoenix,,4,
+2026-08-22,Floating Points (live),,5,`,
+games:`date,title,creator,rating,note
+2025-01,Indiana Jones and the Great Circle,MachineGames,4,Xbox
+2025-03,Split Fiction,Hazelight,5,Co-op
+2025-05,Clair Obscur: Expedition 33,Sandfall Interactive,5,
+2025-09,Hollow Knight: Silksong,Team Cherry,4,Still unfinished
+2026-02,Hades II,Supergiant Games,5,
+2026-06,Forza Horizon 5,Playground Games,3,Replay
+2026-10,Balatro,LocalThunk,5,`,
+music:`date,title,creator,rating,note
+2025-02,GNX,Kendrick Lamar,4,
+2025-05,Mayhem,Lady Gaga,3,
+2025-08,Lotus,Little Simz,4,
+2025-11,Fair Exchange No Robbery,Bon Iver,4,
+2026-01,Romance,Fontaines D.C.,4,
+2026-04,Bright Future,Adrianne Lenker,5,
+2026-07,Chromakopia,Tyler the Creator,4,
+2026-11,Promises,Floating Points & Pharoah Sanders,5,Back to this after Shibuya`};
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const color=d=>DOM[d]?`var(--${d})`:'var(--other)';
+const label=d=>DOM[d]||d.replace(/[-_]/g,' ').replace(/^./,c=>c.toUpperCase());
+
+function parseCSV(t){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==','){row.push(f);f=''}
+    else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}
+  const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase());
+  return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])));
+}
+// Column aliases so the loader adapts to whatever the final file format names things
+const pick=(o,ks)=>{for(const k of ks)if(o[k])return o[k];return ''};
+const str=v=>v==null?'':Array.isArray(v)?v.join(', '):v instanceof Date?v.toISOString().slice(0,10):String(v).trim();
+// Markdown tracker files: a "Columns: date | title | rating | notes" line declares the slots,
+// then "- 2026-12-04 | Title | 5 | notes | key: value" entry lines. Year headings are for reading only.
+function parseMD(text){
+  const out=[];let cols=null;
+  for(const raw of text.split(/\r?\n/)){
+    const ln=raw.trim();
+    const c=ln.match(/^columns\s*:\s*(.+)$/i);if(c){cols=c[1].split('|').map(x=>x.trim().toLowerCase().replace(/\s+/g,'_'));continue}
+    if(!ln.startsWith('- ')||!ln.includes('|'))continue;
+    const seg=ln.slice(2).split('|').map(x=>x.trim());
+    const cs=cols||['date','title','rating','notes'];const o={};
+    seg.forEach((v,i)=>{if(!v)return;
+      if(i<cs.length){o[cs[i]]=v;return}
+      const k=v.indexOf(':');
+      if(k>0&&/^[A-Za-z][\w ]*$/.test(v.slice(0,k).trim()))o[v.slice(0,k).trim().toLowerCase().replace(/\s+/g,'_')]=v.slice(k+1).trim();
+      else o.notes=o.notes?o.notes+' · '+v:v});
+    if(o.date&&(o.title||o.album||o.artist||o.name))out.push(o)}
+  return out;
+}
+function parse(name,text){
+  if(/\.(md|markdown|txt)$/i.test(name)){if(/^readme\./i.test(name))return [];return parseMD(text)}
+  if(false)return parseMD(text);
+  if(/\.ya?ml$/i.test(name)){
+    if(!window.jsyaml)throw new Error('YAML reader did not load');
+    const d=jsyaml.load(text,{schema:jsyaml.CORE_SCHEMA});
+    const arr=Array.isArray(d)?d:(d&&(d.entries||d.items))||[];
+    return arr.filter(o=>o&&typeof o=='object').map(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k.toLowerCase(),str(v)])));
+  }
+  return parseCSV(text);
+}
+function toEntries(dom,name,text){
+  return parse(name,text).map(o=>{
+    const ds=pick(o,['date','when','watched','played','year']);
+    const m=ds.match(/^(\d{4})(?:[-/.](\d{1,2}))?(?:[-/.](\d{1,2}))?/);
+    if(!m)return null;
+    const ttl=pick(o,['title','name','album','movie','game','artist']);let by=pick(o,['creator','artist','director','studio','by']);if(by==ttl)by='';
+    const y=+m[1],mo=m[2]?+m[2]:0,dd=m[3]?+m[3]:0;
+    return{dom,y,mo,dd,date:ds,title:ttl,by,
+      rating:Math.max(0,Math.min(5,parseFloat(pick(o,['rating','stars','score']))||0)),
+      note:pick(o,['note','notes','comment']),
+      extra:[o.venue&&o.city?o.venue+', '+o.city:o.venue||o.city,o.platform,o.status&&o.status!='finished'?o.status:'',o.hours?o.hours+' h':'',o.where||o.service,o.format,o.rewatch&&/^(true|yes|1)$/i.test(o.rewatch)?'rewatch':'',o.lineup||o.openers,o.finished?'finished '+o.finished:'',o.with?'with '+o.with:''].filter(Boolean),key:Math.random().toString(36).slice(2,9)};
+  }).filter(e=>e&&e.title);
+}
+
+const SAMPLE=Object.fromEntries(Object.entries(SAMPLE0).map(([k,v])=>[k+'.csv',v]));
+let all=[],year=null,doms=new Set(),q='',sort='desc',source='sample';
+function load(files){all=[];for(const[f,v]of Object.entries(files)){const k=f.replace(/\.[^.]+$/,'').toLowerCase().trim().replace(/\s+/g,'-');all.push(...toEntries(k=='albums'?'music':k,f,v))}
+  const ys=[...new Set(all.map(e=>e.y))].sort((a,b)=>b-a);
+  if(!ys.includes(year))year=ys[0]??new Date().getFullYear();
+  doms=new Set();render()}
+const domList=()=>{const o=Object.keys(DOM).filter(d=>all.some(e=>e.dom==d));return o.concat([...new Set(all.map(e=>e.dom))].filter(d=>!DOM[d]))};
+const inYear=()=>year=='all'?all:all.filter(e=>e.y==year);
+const shown=()=>{const t=q.toLowerCase();return inYear().filter(e=>(!doms.size||doms.has(e.dom))&&(!t||(e.title+' '+e.by+' '+e.note).toLowerCase().includes(t)))};
+
+function render(){
+  const ys=[...new Set(all.map(e=>e.y))].sort((a,b)=>b-a);
+  $('#years').innerHTML=ys.map(y=>`<button type="button" data-y="${y}" aria-pressed="${y==year}">${y}</button>`).join('')+(ys.length>1?`<button type="button" data-y="all" aria-pressed="${year=='all'}">All years</button>`:'');
+  const now=new Date(),cur=now.getFullYear();
+  $('#title').textContent=year=='all'?`${ys.at(-1)} to ${ys[0]}`:year==cur?`${year} so far`:`${year} in review`;
+  const yr=inYear(),dl=domList();
+  $('#totals').innerHTML=`<div class="tot"><b>${yr.length}</b><span>entries</span></div>`+dl.map(d=>{const n=yr.filter(e=>e.dom==d).length;return `<div class="tot" style="--c:${color(d)}"><b style="color:var(--c)">${n}</b><span>${esc(label(d).toLowerCase())}</span></div>`}).join('');
+  // year strip: months x domains (all-years view collapses months across years)
+  const sh=new Set(shown().map(e=>e.key));
+  $('#strip').innerHTML=`<div class="row head"><div></div>${MON.map(m=>`<div>${m}</div>`).join('')}<div></div></div>`+dl.map(d=>{
+    const es=yr.filter(e=>e.dom==d);
+    const dim=doms.size&&!doms.has(d);
+    return `<div class="row${dim?' dim':''}" style="--c:${color(d)}"><div class="lab"><span class="sw"></span>${esc(label(d))}</div>`+
+      MON.map((_,i)=>`<div class="cell">${es.filter(e=>(e.mo||1)==i+1).map(e=>`<button class="tick" data-k="${e.key}" title="${esc(e.title)}" aria-label="${esc(e.title)}" style="${sh.has(e.key)?'':'opacity:.25'}"></button>`).join('')}</div>`).join('')+
+      `<div class="cnt">${es.length}</div></div>`}).join('');
+  $('#chips').innerHTML=`<button type="button" class="chip" data-d="" aria-pressed="${!doms.size}">All</button>`+dl.map(d=>`<button type="button" class="chip" data-d="${esc(d)}" aria-pressed="${doms.has(d)}" style="--c:${color(d)}"><span class="sw"></span>${esc(label(d))}</button>`).join('');
+  list();
+}
+function stars(r){if(!r)return '';const f=Math.round(r);return `<span class="stars" aria-label="${r} of 5">${'★'.repeat(f)}<span style="opacity:.25">${'★'.repeat(5-f)}</span></span>`}
+function fmt(e){return e.dd?`${MON[e.mo-1]} ${e.dd}`:e.mo?MON[e.mo-1]:'Sometime'}
+function list(){
+  const es=shown().sort((a,b)=>((a.y*100+a.mo)*100+a.dd)-((b.y*100+b.mo)*100+b.dd));
+  if(sort=='desc')es.reverse();
+  if(!es.length){$('#list').innerHTML=`<p class="empty">Nothing matches. Try another year, domain or search.</p>`;return}
+  const groups=[];for(const e of es){const g=`${e.y}-${e.mo}`;if(!groups.length||groups.at(-1).g!=g)groups.push({g,y:e.y,mo:e.mo,es:[]});groups.at(-1).es.push(e)}
+  $('#list').innerHTML=groups.map(g=>`<section class="month"><h2>${g.mo?MONL[g.mo-1]:'Undated'}${year=='all'||!g.mo?' '+g.y:''}<small>${g.es.length} ${g.es.length==1?'entry':'entries'}</small></h2><ol>${g.es.map(e=>
+    `<li id="e-${e.key}" style="--c:${color(e.dom)}"><div class="t">${esc(e.title)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}<div class="meta"><span class="d">${esc(label(e.dom))}</span><span>${fmt(e)}</span>${stars(e.rating)}${e.extra.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${e.note?`<div class="note">${esc(e.note)}</div>`:''}</li>`).join('')}</ol></section>`).join('');
+}
+
+$('#years').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;year=b.dataset.y=='all'?'all':+b.dataset.y;save();render()});
+$('#chips').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset.d;if(!d)doms.clear();else doms.has(d)?doms.delete(d):doms.add(d);render()});
+$('#strip').addEventListener('click',ev=>{const b=ev.target.closest('.tick');if(!b)return;q='';$('#q').value='';doms.clear();render();const li=document.getElementById('e-'+b.dataset.k);if(li){li.scrollIntoView({behavior:'smooth',block:'center'});li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),1600)}});
+$('#q').addEventListener('input',ev=>{q=ev.target.value;render()});
+$('#sort').addEventListener('change',ev=>{sort=ev.target.value;save();list()});
+$('#files').addEventListener('change',async ev=>{const fs=[...ev.target.files];if(!fs.length)return;const o={};
+  for(const f of fs)o[f.name]=await f.text();
+  try{load(o)}catch(e){$('#srcline').textContent='Could not read those files: '+e.message;return}
+  source='files';try{localStorage.setItem('ml-files',JSON.stringify(o))}catch(e){}
+  $('#srcline').textContent=`Showing your files: ${fs.map(f=>f.name).join(', ')}.`});
+$('#reset').addEventListener('click',()=>{try{localStorage.removeItem('ml-files')}catch(e){}$('#srcline').textContent='Showing sample entries, not real data.';load(SAMPLE)});
+function save(){try{localStorage.setItem('ml-view',JSON.stringify({year,sort}))}catch(e){}}
+
+let start=SAMPLE;
+try{const v=JSON.parse(localStorage.getItem('ml-view')||'{}');if(v.year)year=v.year;if(v.sort){sort=v.sort;$('#sort').value=sort}
+  const f=JSON.parse(localStorage.getItem('ml-files')||'null');if(f){start=f;$('#srcline').textContent='Showing the files you loaded last time.'}}catch(e){}
+if(year==null)year=new Date().getFullYear();
+load(start);
+}
+</script>
+</body>
+</html>
