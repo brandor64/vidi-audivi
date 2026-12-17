@@ -19,5 +19,5 @@ Columns: date | artist | album | rating
 - 2026-02-01 | Floating Points, Pharoah Sanders & LSO | Promises
 - 2026-01 | RÜFÜS DU SOL | Bloom
 - 2026-01 | Radiohead | In Rainbows
-- 2026-01 | Massive Attack | Mezzanine
+- 2026-01 | Massive Attack | Mezzanine | 5
 - 2026 | Kamasi Washington | The Epic, Volume 3
