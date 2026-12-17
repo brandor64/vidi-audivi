@@ -5,7 +5,7 @@ Columns: date | series | issue | publisher | rating
 - 2026-09 | The Omega Book | #2 | Mad Cave Studios | 4.5
 - 2026-08 | Black Tower: The Raven Conspiracy | #1 | DC Comics | 3.5
 - 2026-07 | A Mischief of Magpies | #1 | DSTLRY | 4
-- 2026-07 | Banana Number One | #1 | Bad Idea Comics | 5 | best: yes
+- 2026-07 | Banana Number One | #1 | Bad Idea Comics | 5 | best: yes | cover: https://geekfetch.s3.ca-central-1.amazonaws.com/product_images/202604-0000528553.jpg
 - 2026-07 | Galactic | #2 | DSTLRY | 2.5
 - 2026-07 | Minotaur | #1 | Ignition Press | 2.5
 - 2026-07 | Sicko | #1 | Ignition Press | 2
