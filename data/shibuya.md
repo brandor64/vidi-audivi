@@ -2,7 +2,7 @@ Columns: date | artist | album | rating
 
 - 2026-12-05 | Hermanos Gutiérrez | Los Ojos del Cóndor
 - 2026-08-12 | Kamasi Washington | The Epic, Volume 2
-- 2026-07-30 | Rosalía | LUX | 4.5 | best: yes
+- 2026-07-30 | Rosalía | LUX | 4.5 | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/0dd6cd0e783f1505cd57778953ab77a1/500x500-000000-80-0-0.jpg
 - 2026-07-09 | Thom Yorke | The Eraser
 - 2026-07 | Oliver Nelson | The Blues and the Abstract Truth
 - 2026-05-20 | Flea | Honora
@@ -15,9 +15,9 @@ Columns: date | artist | album | rating
 - 2026-03-28 | Rage Against the Machine | Rage Against the Machine
 - 2026-03-03 | Tool | Lateralus
 - 2026-03 | Modest Mussorgsky | Pictures at an Exhibition
-- 2026-02-13 | Geese | Getting Killed | 4.5 | best: yes
-- 2026-02-01 | Floating Points, Pharoah Sanders & LSO | Promises | 5 | best: yes
+- 2026-02-13 | Geese | Getting Killed | 4.5 | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/1a3a5db10b99646e925aa979d01c4c80/500x500-000000-80-0-0.jpg
+- 2026-02-01 | Floating Points, Pharoah Sanders & LSO | Promises | 5 | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/3721fe7697b880a5e94bd325a0dc6d91/500x500-000000-80-0-0.jpg
 - 2026-01 | RÜFÜS DU SOL | Bloom
 - 2026-01 | Radiohead | In Rainbows
-- 2026-01 | Massive Attack | Mezzanine | 5 | best: yes
+- 2026-01 | Massive Attack | Mezzanine | 5 | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/85abbdc3ed4a7b94ace97f868fe70f63/500x500-000000-80-0-0.jpg
 - 2026 | Kamasi Washington | The Epic, Volume 3

@@ -26,7 +26,7 @@ Columns: date | series | issue | publisher | rating
 - 2026-05 | Odin | #1 | Image Comics | 2
 - 2026-04 | Step by Bloody Step | TP | Image Comics | 4
 - 2026-04 | Corpse Knight | #1-6 | Image Comics | 3.5
-- 2026-04 | Head Lopper | #1 | Image Comics | 5 | best: yes
+- 2026-04 | Head Lopper | #1 | Image Comics | 5 | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/38/15/54/38155490-b068-1a72-d7fe-421282f18aed/cover.jpg/600x600bb.jpg
 - 2026-04 | Lenore: Muffin Else Matters | #1 | Titan Comics | 2
 - 2026-04 | Red Roots | #1 | Image Comics | 4
 - 2026-04 | Viking Moon | #3-5 | Image Comics | 3
@@ -43,7 +43,7 @@ Columns: date | series | issue | publisher | rating
 - 2026-03 | Usagi Yojimbo: Kaitō '84 | #1-3 | Dark Horse Comics | 3
 - 2026-02 | Cyclops | #1 | Marvel Comics | 2.5
 - 2026-02 | D'Orc | #1, #3-7, #10 | Image Comics | 4
-- 2026-02 | Is Ted OK? | #1-2, #4-6 | Mad Cave Studios | 5 | best: yes
+- 2026-02 | Is Ted OK? | #1-2, #4-6 | Mad Cave Studios | 5 | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/1b/a5/4c/1ba54cb9-d82c-5a44-98d8-aa5cb722a622/9781545829998.jpg/600x600bb.jpg
 - 2026-02 | Just Brutal | #1 | Ignition Press | 3.5
 - 2026-02 | Knight City | #1-3 | Dark Horse Comics | 2.5
 - 2026-02 | Lenore: Curse of the Beebee Yaga | #1 | Titan Comics | 3
@@ -56,17 +56,17 @@ Columns: date | series | issue | publisher | rating
 - 2026-01 | Batman | #5-7, #10-11 | DC Comics | 3.5
 - 2026-01 | Carmen Red Claw: Belly of the Beast | #1 | Dark Horse Comics | 3
 - 2026-01 | Cyberpunk 2077: Chrome | #1-4 | Dark Horse Comics | 2.5
-- 2026-01 | Drome | HC | First Second Books | 5 | best: yes
-- 2026-01 | Escape | #1-5, #7-8 | Image Comics | 4 | best: yes
+- 2026-01 | Drome | HC | First Second Books | 5 | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/5c/b6/a0/5cb6a0b6-6dd7-966a-07d3-e63817fa6a80/9781250450364.jpg/600x600bb.jpg
+- 2026-01 | Escape | #1-5, #7-8 | Image Comics | 4 | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/44/1d/76/441d762d-0201-2967-a6b8-29173a712e9a/escape-vol-1-cover.jpg/600x600bb.jpg
 - 2026-01 | Everything Dead & Dying | #5 | Image Comics | 4.5
 - 2026-01 | Marian Heretic | #1-5 | BOOM! Studios | 3.5
 - 2026-01 | Nova: Centurion | #3-5 | Marvel Comics | 3
 - 2026-01 | Planet Death | #1-2 | Bad Idea Comics | 3
 - 2026-01 | Planet Death Planet-Sized Edition | #1 | Bad Idea Comics | 4
-- 2026-01 | Precious Metal | TP | Image Comics | | best: yes
+- 2026-01 | Precious Metal | TP | Image Comics | | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/0c/2e/e9/0c2ee907-e345-3e84-75ef-ff45a5cd857b/precious-metal-2024-vol-1-cover.jpg/600x600bb.jpg
 - 2026-01 | Save Now | #0, #3 | Bad Idea Comics | 2
 - 2026-01 | Teenage Mutant Ninja Turtles | #14-18 | IDW Publishing | 3
 - 2026-01 | Teenage Mutant Ninja Turtles: Shredder | #4-5 | IDW Publishing | 2.5
 - 2026-01 | Transformers | #28-29 | Image Comics | 3.5
-- 2026-01 | We're Taking Everyone Down with Us | #1-6 | Image Comics | 4 | best: yes
+- 2026-01 | We're Taking Everyone Down with Us | #1-6 | Image Comics | 4 | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/a9/53/8a/a9538aee-343d-7353-343c-4447f1a5843b/cover.jpg/600x600bb.jpg
 - 2026-01 | Wiccan: Witches' Road | #2 | Marvel Comics | 2

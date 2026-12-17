@@ -1,8 +1,8 @@
 Columns: date | title | platform | status | rating
 
-- 2026-12 | Hades II | Xbox | | 5 | best: yes
+- 2026-12 | Hades II | Xbox | | 5 | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/1145350/library_600x900.jpg
 - 2026-11 | Stick Fight: The Game | Switch
-- 2026-11 | The Legend of Zelda: Ocarina of Time | Switch 2 | finished | 5 | best: yes
+- 2026-11 | The Legend of Zelda: Ocarina of Time | Switch 2 | finished | 5 | best: yes | cover: https://upload.wikimedia.org/wikipedia/en/7/7a/OcarinaofTime2026.jpeg
 - 2026-11 | Cats on Duty | Xbox
 - 2026-10 | Neon Abyss 2 | Xbox
 - 2026-10 | DOOM Eternal | Xbox | | 5
@@ -26,6 +26,6 @@ Columns: date | title | platform | status | rating
 - 2026-03 | Once Upon a Katamari | Xbox
 - 2026-03 | Borderlands 4 | Xbox
 - 2026-02 | to a T | Xbox
-- 2026-02 | Grounded | Xbox | | 5 | best: yes
+- 2026-02 | Grounded | Xbox | | 5 | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/962130/library_600x900.jpg
 - 2026-01 | Back 4 Blood | Xbox
 - 2026-01 | Ultimate Sheep Raccoon | Xbox
