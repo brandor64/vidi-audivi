@@ -2,7 +2,7 @@ Columns: date | artist | album | rating
 
 - 2026-12-05 | Hermanos Gutiérrez | Los Ojos del Cóndor
 - 2026-08-12 | Kamasi Washington | The Epic, Volume 2
-- 2026-07-30 | Rosalía | LUX | 5
+- 2026-07-30 | Rosalía | LUX | 4.5
 - 2026-07-09 | Thom Yorke | The Eraser
 - 2026-07 | Oliver Nelson | The Blues and the Abstract Truth
 - 2026-05-20 | Flea | Honora
