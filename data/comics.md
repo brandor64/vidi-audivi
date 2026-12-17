@@ -18,7 +18,7 @@ Columns: date | series | issue | publisher | rating
 - 2026 | D'Orc | #1, #3-7, #10 | Image Comics | 4
 - 2026 | Dead Teenagers | #1-2 | Oni Press | 2.5
 - 2026 | Dungeons & Dragons: The Fallbacks | #2-3 | Dark Horse Comics | 3.5
-- 2026 | Escape | #7-8 | Image Comics | 4
+- 2026 | Escape | #1-5, #7-8 | Image Comics | 4
 - 2026 | Everything Dead & Dying | #5 | Image Comics | 4.5
 - 2026 | Galactic | #2 | DSTLRY | 2.5
 - 2026 | Head Lopper | #1 | Image Comics | 5
