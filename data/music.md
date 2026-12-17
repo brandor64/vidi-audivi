@@ -17,8 +17,8 @@ Columns: date | artist | album | rating
 - 2026-03 | James Blake | Trying Times | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/5ff79b3810a5036120dab4e546868bb0/500x500-000000-80-0-0.jpg
 - 2026-02 | Apparat | A Hum Of Maybe
 - 2026-02 | Jody Wisternoff, James Grant | Anjunadeep 16 | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/e9827dc9590e6b3b4d8c01c6599190a4/500x500-000000-80-0-0.jpg
-- 2026 | Ninajirachi | I Love My Computer | | best: yes
-- 2026 | Vandelux | Closer | | best: yes
+- 2026 | Ninajirachi | I Love My Computer | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/04dc7549927b479188a1af4092dc1e86/500x500-000000-80-0-0.jpg
+- 2026 | Vandelux | Closer | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/989d9c8737a3e4d33eddd791a3a5d41f/500x500-000000-80-0-0.jpg
 - 2026 | James Grant | 25 Years Of Anjuna Mixed By James Grant
 - 2026 | Anjunadeep | Anjunadeep The Yearbook 2025
 - 2026 | Monolink | The Beauty Of It All
