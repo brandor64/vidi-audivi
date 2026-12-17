@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Media Log by Year</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,8 +100,8 @@ pre{background:var(--panel);padding:12px 14px;border-radius:8px;font-size:13px;o
   <h2>Load your own files</h2>
   <p>Pick your tracker files, one per domain, named after it (movies, shibuya, concerts, games, music). Markdown, YAML or CSV all work, and any other name becomes its own domain. Files stay in this browser and are not uploaded.</p>
   <span class="btn file">Choose files<input id="files" type="file" accept=".md,.markdown,.txt,.yaml,.yml,.csv" multiple></span>
-  <button id="reset" type="button" style="margin-left:6px">Back to sample</button>
-  <p class="src" id="srcline">Showing sample entries, not real data.</p>
+  <button id="reset" type="button" style="margin-left:6px">Back to the tracker</button>
+  <p class="src" id="srcline">Loading…</p>
 </div><div>
   <h2>File format</h2>
   <p>A heading per year, then one line per entry: date, title, rating, notes, separated by bars. Only date and title are required; dates may be 2026-03-14, 2026-03 or left to the year heading. Extras like <code>venue: The Fillmore</code> go at the end and show on the card.</p>
@@ -115,55 +116,6 @@ pre{background:var(--panel);padding:12px 14px;border-radius:8px;font-size:13px;o
 const DOM={movies:'Movies',shibuya:'Shibuya sessions',concerts:'Concerts',games:'Games',music:'Albums'};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const SAMPLE0={
-movies:`date,title,creator,rating,note
-2025-01-18,Nosferatu,Robert Eggers,4,
-2025-02-09,Conclave,Edward Berger,4,
-2025-03-22,Mickey 17,Bong Joon Ho,3,
-2025-04-19,Sinners,Ryan Coogler,5,"Saw it twice, IMAX"
-2025-06-28,F1,Joseph Kosinski,3,
-2025-08-16,Weapons,Zach Cregger,4,
-2025-10-04,One Battle After Another,Paul Thomas Anderson,5,
-2025-12-20,Perfect Days,Wim Wenders,5,Rewatch at home
-2026-01-10,Past Lives,Celine Song,4,Rewatch
-2026-02-21,Paddington in Peru,Dougal Wilson,4,
-2026-04-11,Arrival,Denis Villeneuve,5,
-2026-07-18,Spirited Away,Hayao Miyazaki,5,Anniversary screening
-2026-10-31,The Thing,John Carpenter,4,Halloween double feature`,
-shibuya:`date,title,creator,rating,note
-2025-02-15,Kind of Blue,Miles Davis,5,Full side A on the Klipschorns
-2025-04-12,Pacific Breeze,Various artists,4,City pop night
-2025-06-07,Hejira,Joni Mitchell,5,
-2025-09-13,Selected Ambient Works 85-92,Aphex Twin,4,
-2025-11-08,Promises,Floating Points & Pharoah Sanders,5,
-2026-01-24,Rumours,Fleetwood Mac,4,
-2026-03-28,Kid A,Radiohead,5,Track-by-track with the host
-2026-06-13,Midnight Pretenders,Tomoko Aran,4,
-2026-09-19,A Love Supreme,John Coltrane,5,
-2026-11-21,Music for Airports,Brian Eno,4,`,
-concerts:`date,title,creator,rating,note
-2025-03-08,Khruangbin,,5,
-2025-07-26,Japanese Breakfast,,4,Outdoor amphitheater
-2025-10-18,Bon Iver,,5,
-2026-05-02,Phoenix,,4,
-2026-08-22,Floating Points (live),,5,`,
-games:`date,title,creator,rating,note
-2025-01,Indiana Jones and the Great Circle,MachineGames,4,Xbox
-2025-03,Split Fiction,Hazelight,5,Co-op
-2025-05,Clair Obscur: Expedition 33,Sandfall Interactive,5,
-2025-09,Hollow Knight: Silksong,Team Cherry,4,Still unfinished
-2026-02,Hades II,Supergiant Games,5,
-2026-06,Forza Horizon 5,Playground Games,3,Replay
-2026-10,Balatro,LocalThunk,5,`,
-music:`date,title,creator,rating,note
-2025-02,GNX,Kendrick Lamar,4,
-2025-05,Mayhem,Lady Gaga,3,
-2025-08,Lotus,Little Simz,4,
-2025-11,Fair Exchange No Robbery,Bon Iver,4,
-2026-01,Romance,Fontaines D.C.,4,
-2026-04,Bright Future,Adrianne Lenker,5,
-2026-07,Chromakopia,Tyler the Creator,4,
-2026-11,Promises,Floating Points & Pharoah Sanders,5,Back to this after Shibuya`};
 
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -227,8 +179,7 @@ function toEntries(dom,name,text){
   }).filter(e=>e&&e.title);
 }
 
-const SAMPLE=Object.fromEntries(Object.entries(SAMPLE0).map(([k,v])=>[k+'.csv',v]));
-let all=[],year=null,doms=new Set(),q='',sort='desc',source='sample';
+let all=[],year=null,doms=new Set(),q='',sort='desc';
 function load(files){all=[];for(const[f,v]of Object.entries(files)){const k=f.replace(/\.[^.]+$/,'').toLowerCase().trim().replace(/\s+/g,'-');all.push(...toEntries(k=='albums'?'music':k,f,v))}
   const ys=[...new Set(all.map(e=>e.y))].sort((a,b)=>b-a);
   if(!ys.includes(year))year=ys[0]??new Date().getFullYear();
@@ -274,16 +225,21 @@ $('#sort').addEventListener('change',ev=>{sort=ev.target.value;save();list()});
 $('#files').addEventListener('change',async ev=>{const fs=[...ev.target.files];if(!fs.length)return;const o={};
   for(const f of fs)o[f.name]=await f.text();
   try{load(o)}catch(e){$('#srcline').textContent='Could not read those files: '+e.message;return}
-  source='files';try{localStorage.setItem('ml-files',JSON.stringify(o))}catch(e){}
   $('#srcline').textContent=`Showing your files: ${fs.map(f=>f.name).join(', ')}.`});
-$('#reset').addEventListener('click',()=>{try{localStorage.removeItem('ml-files')}catch(e){}$('#srcline').textContent='Showing sample entries, not real data.';load(SAMPLE)});
+$('#reset').addEventListener('click',()=>{loadMirror()});
 function save(){try{localStorage.setItem('ml-view',JSON.stringify({year,sort}))}catch(e){}}
 
-let start=SAMPLE;
-try{const v=JSON.parse(localStorage.getItem('ml-view')||'{}');if(v.year)year=v.year;if(v.sort){sort=v.sort;$('#sort').value=sort}
-  const f=JSON.parse(localStorage.getItem('ml-files')||'null');if(f){start=f;$('#srcline').textContent='Showing the files you loaded last time.'}}catch(e){}
+// data/ is the read-only copy pip pushes; the query string skips stale cached copies
+async function loadMirror(){
+  const get=async f=>{const r=await fetch('data/'+f+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(f+' '+r.status);return r};
+  try{const ix=await(await get('index.json')).json();
+    const o=Object.fromEntries(await Promise.all(ix.files.map(async f=>[f,await(await get(f)).text()])));
+    load(o);$('#srcline').textContent='Showing the tracker files.'}
+  catch(e){load({});$('#srcline').textContent='Could not load the tracker files: '+e.message}
+}
+try{const v=JSON.parse(localStorage.getItem('ml-view')||'{}');if(v.year)year=v.year;if(v.sort){sort=v.sort;$('#sort').value=sort}}catch(e){}
 if(year==null)year=new Date().getFullYear();
-load(start);
+loadMirror();
 }
 </script>
 </body>
