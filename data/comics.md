@@ -1,5 +1,6 @@
 Columns: date | series | issue | publisher | rating
 
+- 2026-11 | Little Bird: The Fight For Elder's Hope | TP | Image Comics
 - 2026-09 | The Omega Book | #2 | Mad Cave Studios | 4.5
 - 2026-08 | Black Tower: The Raven Conspiracy | #1 | DC Comics | 3.5
 - 2026-07 | A Mischief of Magpies | #1 | DSTLRY | 4
@@ -68,5 +69,4 @@ Columns: date | series | issue | publisher | rating
 - 2026-01 | We're Taking Everyone Down with Us | #1-6 | Image Comics | 4
 - 2026-01 | Wiccan: Witches' Road | #2 | Marvel Comics | 2
 - 2026 | Birdking | Vol. 1-2 TP | Dark Horse Comics | 4
-- 2026 | Little Bird: The Fight For Elder's Hope | TP | Image Comics
 - 2026 | Step by Bloody Step | TP | Image Comics | 4
