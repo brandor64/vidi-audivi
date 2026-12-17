@@ -1,5 +1,6 @@
 Columns: date | series | issue | publisher | rating
 
+- 2026 | We're Taking Everyone Down with Us | #1-6 | Image Comics | 4
 - 2026 | A Mischief of Magpies | #1 | DSTLRY | 4
 - 2026 | Absolute Martian Manhunter | #8-12 | DC Comics | 4
 - 2026 | Absolute Superman | #15-17 | DC Comics | 3.5
