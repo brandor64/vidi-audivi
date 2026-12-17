@@ -1,24 +1,24 @@
 Columns: date | artist | album | rating
 
-- 2026 | Apparat | A Hum Of Maybe
-- 2026 | Daniel Avery | Tremor (Midnight Versions)
-- 2026 | Modeselektor | Classics Vol. 1
+- 2026-11 | Amtrac | Dream
+- 2026-11 | Marsh | Home
+- 2026-09 | Bonobo | Distance in Static
+- 2026-08 | Jungle | Sunshine
+- 2026-06 | Lane 8 | Cross Pollination II
+- 2026-06 | Above & Beyond | Anjunabeats Volume 17
+- 2026-05 | Boards of Canada | Inferno
+- 2026-05 | Max Cooper | Feeling Is Structure
+- 2026-05 | Genesis Owusu | REDSTAR WU & THE WORLDWIDE SCOURGE
+- 2026-04 | TOMORA | COME CLOSER
+- 2026-03 | Daniel Avery | Tremor (Midnight Versions)
+- 2026-03 | Modeselektor | Classics Vol. 1
+- 2026-03 | Sultan + Shepard | Communicate +
+- 2026-03 | Flea | Honora
+- 2026-03 | James Blake | Trying Times
+- 2026-02 | Apparat | A Hum Of Maybe
+- 2026-02 | Jody Wisternoff, James Grant | Anjunadeep 16
 - 2026 | Ninajirachi | I Love My Computer
-- 2026 | Sultan + Shepard | Communicate +
-- 2026 | Flea | Honora
-- 2026 | Boards of Canada | Inferno
-- 2026 | Lane 8 | Cross Pollination II
 - 2026 | Vandelux | Closer
-- 2026 | Max Cooper | Feeling Is Structure
-- 2026 | Jody Wisternoff, James Grant | Anjunadeep 16
-- 2026 | Amtrac | Dream
-- 2026 | James Blake | Trying Times
-- 2026 | Genesis Owusu | REDSTAR WU & THE WORLDWIDE SCOURGE
-- 2026 | Marsh | Home
 - 2026 | James Grant | 25 Years Of Anjuna Mixed By James Grant
 - 2026 | Anjunadeep | Anjunadeep The Yearbook 2025
 - 2026 | Monolink | The Beauty Of It All
-- 2026 | TOMORA | COME CLOSER
-- 2026 | Above & Beyond | Anjunabeats Volume 17
-- 2026 | Jungle | Sunshine
-- 2026 | Bonobo | Distance in Static
