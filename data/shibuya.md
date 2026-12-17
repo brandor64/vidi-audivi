@@ -13,6 +13,7 @@ Columns: date | artist | album | rating
 - 2026-03-28 | Funkadelic | Maggot Brain
 - 2026-03-28 | Rage Against the Machine | Rage Against the Machine
 - 2026-03-03 | Tool | Lateralus
+- 2026-03 | | Birthday potpourri
 - 2026-03 | Modest Mussorgsky | Pictures at an Exhibition
 - 2026-02-13 | Geese | Getting Killed | 5
 - 2026-02-01 | Floating Points, Pharoah Sanders & LSO | Promises
@@ -20,4 +21,3 @@ Columns: date | artist | album | rating
 - 2026-01 | Radiohead | In Rainbows
 - 2026-01 | Massive Attack | Mezzanine
 - 2026 | Kamasi Washington | The Epic, Volume 3
-- 2026 | | Birthday potpourri
