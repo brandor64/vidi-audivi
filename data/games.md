@@ -1,2 +1,3 @@
 Columns: date | title | platform | status | rating
 
+- 2026-10 | Test Game | Xbox | playing
