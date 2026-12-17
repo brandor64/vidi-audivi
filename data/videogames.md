@@ -26,6 +26,6 @@ Columns: date | title | platform | status | rating
 - 2026-03 | Once Upon a Katamari | Xbox
 - 2026-03 | Borderlands 4 | Xbox
 - 2026-02 | to a T | Xbox
-- 2026-02 | Grounded | Xbox | | 5
+- 2026-02 | Grounded | Xbox | | 5 | best: yes
 - 2026-01 | Back 4 Blood | Xbox
 - 2026-01 | Ultimate Sheep Raccoon | Xbox
