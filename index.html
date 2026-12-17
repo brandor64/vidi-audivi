@@ -207,7 +207,7 @@ function render(){
   $('#chips').innerHTML=`<button type="button" class="chip" data-d="" aria-pressed="${!doms.size}">All</button>`+dl.map(d=>`<button type="button" class="chip" data-d="${esc(d)}" aria-pressed="${doms.has(d)}" style="--c:${color(d)}"><span class="sw"></span>${esc(label(d))}</button>`).join('');
   list();
 }
-function stars(r){if(!r)return '';const f=Math.round(r);return `<span class="stars" aria-label="${r} of 5">${'★'.repeat(f)}<span style="opacity:.25">${'★'.repeat(5-f)}</span></span>`}
+function stars(r){if(!r)return '';const h=Math.round(r*2)/2,f=Math.floor(h),x=h>f;return `<span class="stars" aria-label="${h} of 5">${'★'.repeat(f)}${x?'½':''}<span style="opacity:.25">${'★'.repeat(5-f-x)}</span></span>`}
 function fmt(e){return e.dd?`${MON[e.mo-1]} ${e.dd}`:e.mo?MON[e.mo-1]:'Sometime'}
 function list(){
   const es=shown().slice().reverse().sort((a,b)=>((a.y*100+a.mo)*100+a.dd)-((b.y*100+b.mo)*100+b.dd));
