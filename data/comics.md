@@ -1,5 +1,6 @@
 Columns: date | series | issue | publisher | rating
 
+- 2026 | Step by Bloody Step | TP | Image Comics | 4
 - 2026 | Precious Metal | TP | Image Comics
 - 2026 | Drome | HC | First Second Books | 5
 - 2026 | Planet Death | #1-2 | Bad Idea Comics | 3
