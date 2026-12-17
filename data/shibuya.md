@@ -1,2 +1,23 @@
 Columns: date | artist | album | rating
 
+- 2026-12-05 | Hermanos Gutiérrez | Los Ojos del Cóndor
+- 2026-08-12 | Kamasi Washington | The Epic, Volume 2
+- 2026-07-30 | Rosalía | LUX | 5
+- 2026-07-09 | Thom Yorke | The Eraser
+- 2026-07 | Oliver Nelson | The Blues and the Abstract Truth
+- 2026-05-20 | Flea | Honora
+- 2026-05-14 | Incubus | Morning View
+- 2026-05-06 | Led Zeppelin | Led Zeppelin II
+- 2026-05 | Wolfmother | Wolfmother
+- 2026-04 | Martin O'Donnell & Michael Salvatori | Halo: Original Soundtrack
+- 2026-03-28 | Funkadelic | Maggot Brain
+- 2026-03-28 | Rage Against the Machine | Rage Against the Machine
+- 2026-03-03 | Tool | Lateralus
+- 2026-03 | Modest Mussorgsky | Pictures at an Exhibition
+- 2026-02-13 | Geese | Getting Killed | 5
+- 2026-02-01 | Floating Points, Pharoah Sanders & LSO | Promises
+- 2026-01 | RÜFÜS DU SOL | Bloom
+- 2026-01 | Radiohead | In Rainbows
+- 2026-01 | Massive Attack | Mezzanine
+- 2026 | Kamasi Washington | The Epic, Volume 3
+- 2026 | | Birthday potpourri
