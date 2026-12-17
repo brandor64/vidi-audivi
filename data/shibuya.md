@@ -2,7 +2,7 @@ Columns: date | artist | album | rating
 
 - 2026-12-05 | Hermanos Gutiérrez | Los Ojos del Cóndor
 - 2026-08-12 | Kamasi Washington | The Epic, Volume 2
-- 2026-07-30 | Rosalía | LUX | 4.5
+- 2026-07-30 | Rosalía | LUX | 4.5 | best: yes
 - 2026-07-09 | Thom Yorke | The Eraser
 - 2026-07 | Oliver Nelson | The Blues and the Abstract Truth
 - 2026-05-20 | Flea | Honora
@@ -15,9 +15,9 @@ Columns: date | artist | album | rating
 - 2026-03-03 | Tool | Lateralus
 - 2026-03 | | Birthday potpourri
 - 2026-03 | Modest Mussorgsky | Pictures at an Exhibition
-- 2026-02-13 | Geese | Getting Killed | 4.5
-- 2026-02-01 | Floating Points, Pharoah Sanders & LSO | Promises | 5
+- 2026-02-13 | Geese | Getting Killed | 4.5 | best: yes
+- 2026-02-01 | Floating Points, Pharoah Sanders & LSO | Promises | 5 | best: yes
 - 2026-01 | RÜFÜS DU SOL | Bloom
 - 2026-01 | Radiohead | In Rainbows
-- 2026-01 | Massive Attack | Mezzanine | 5
+- 2026-01 | Massive Attack | Mezzanine | 5 | best: yes
 - 2026 | Kamasi Washington | The Epic, Volume 3
