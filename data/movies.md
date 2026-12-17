@@ -1,5 +1,6 @@
 Columns: date | title | rating | where
 
+- 2026-01 | Train Dreams | | | best: yes | cover: https://upload.wikimedia.org/wikipedia/en/5/58/Train_Dreams_poster.jpeg
 - 2026-01 | The Smashing Machine
 - 2026-01 | Bugonia
 - 2026-01 | Frankenstein
