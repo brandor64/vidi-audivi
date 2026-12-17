@@ -7,7 +7,7 @@ Columns: date | artist | album | rating
 - 2026 | Sultan + Shepard | Communicate +
 - 2026 | Flea | Honora
 - 2026 | Boards of Canada | Inferno
-- 2026 | Lane 8, Kasbo | Cross Pollination II
+- 2026 | Lane 8 | Cross Pollination II
 - 2026 | Vandelux | Closer
 - 2026 | Max Cooper | Feeling Is Structure
 - 2026 | Jody Wisternoff, James Grant | Anjunadeep 16
