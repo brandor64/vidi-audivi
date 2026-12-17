@@ -15,7 +15,7 @@
    TYPE Familjen Grotesk 700 for titles and figures + Inter for text
    LAYOUT title and year tabs across the top, strip full width beneath, then filters and the month-by-month list; phone stacks the same order */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1014);--ink:light-dark(#111216,#ecebe6);--mute:light-dark(#5d6068,#a3a39c);--line:light-dark(#e3e3e0,#2a2b31);--panel:light-dark(#f5f4f0,#17181d);
---movies:light-dark(#d62828,#ff5c5c);--shibuya:light-dark(#3a35c9,#8a86ff);--concerts:light-dark(#c2187a,#ff6bbd);--videogames:light-dark(#11865a,#3fd29a);--boardgames:light-dark(#8f4a1e,#e09a6a);--music:light-dark(#e06a00,#ffa142);--tv:light-dark(#0b7a94,#4cc5e0);--comics:light-dark(#8a6a00,#e3bd3c);--other:light-dark(#6b6f78,#9da1aa)}
+--movies:light-dark(#d62828,#ff5c5c);--shibuya:light-dark(#3a35c9,#8a86ff);--concerts:light-dark(#c2187a,#ff6bbd);--videogames:light-dark(#11865a,#3fd29a);--boardgames:light-dark(#8f4a1e,#e09a6a);--music:light-dark(#e06a00,#ffa142);--tv:light-dark(#0b7a94,#4cc5e0);--trips-events:light-dark(#2f6f9f,#7fb8e6);--comics:light-dark(#8a6a00,#e3bd3c);--other:light-dark(#6b6f78,#9da1aa)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -104,7 +104,7 @@ pre{background:var(--panel);padding:12px 14px;border-radius:8px;font-size:13px;o
 <main class="band"><div class="wrap" id="list"></div></main>
 <footer class="band"><div>
   <h2>Load your own files</h2>
-  <p>Pick your tracker files, one per domain, named after it (movies, tv, music, videogames, boardgames, comics, concerts, shibuya). Markdown, YAML or CSV all work, and any other name becomes its own domain. Files stay in this browser and are not uploaded.</p>
+  <p>Pick your tracker files, one per domain, named after it (movies, tv, music, videogames, boardgames, comics, concerts, shibuya, trips-events). Markdown, YAML or CSV all work, and any other name becomes its own domain. Files stay in this browser and are not uploaded.</p>
   <span class="btn file">Choose files<input id="files" type="file" accept=".md,.markdown,.txt,.yaml,.yml,.csv" multiple></span>
   <button id="reset" type="button" style="margin-left:6px">Back to the tracker</button>
   <p class="src" id="srcline">Loading…</p>
@@ -119,7 +119,7 @@ pre{background:var(--panel);padding:12px 14px;border-radius:8px;font-size:13px;o
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <script>
 {
-const DOM={movies:'Movies',tv:'TV',shibuya:'Shibuya sessions',concerts:'Concerts',videogames:'Video games',boardgames:'Board games',music:'Albums',comics:'Comics'};
+const DOM={movies:'Movies',tv:'TV',shibuya:'Shibuya sessions',concerts:'Concerts',videogames:'Video games',boardgames:'Board games',music:'Albums',comics:'Comics','trips-events':'Trips & events'};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
@@ -179,7 +179,8 @@ function toEntries(dom,name,text){
     const num=v=>/^\d/.test(v)?'#'+v:v;
     const ttl=o.series?[o.series,o.issue&&num(o.issue)].filter(Boolean).join(' '):pick(o,['title','name','album','movie','game','artist']);let by=pick(o,['creator','artist','director','studio','by']);if(by==ttl)by='';
     const y=+m[1],mo=m[2]?+m[2]:0,dd=m[3]?+m[3]:0;
-    return{dom,y,mo,dd,date:ds,title:ttl,by,
+    const u=(o.until||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return{dom,y,mo,dd,until:u&&dd?{mo:+u[2],dd:+u[3]}:null,date:ds,title:ttl,by,
       rating:Math.max(0,Math.min(5,parseFloat(pick(o,['rating','stars','score']))||0)),
       note:pick(o,['note','notes','comment']),best:/^(yes|true|1)$/i.test(o.best||''),
       extra:[o.season?(/^\d/.test(o.season)?'season '+o.season:o.season):'',o.publisher,o.venue&&o.city?o.venue+', '+o.city:o.venue||o.city,o.platform,o.players?(/player/i.test(o.players)?o.players:o.players+' players'):'',o.status&&o.status!='finished'?o.status:'',o.hours?o.hours+' h':'',o.where||o.service,o.format,o.rewatch&&/^(true|yes|1)$/i.test(o.rewatch)?'rewatch':'',o.lineup||o.openers,o.finished?'finished '+o.finished:'',o.with?'with '+o.with:''].filter(Boolean),key:Math.random().toString(36).slice(2,9)};
@@ -218,7 +219,7 @@ function render(){
 }
 function card(e,inList){return `<li${inList?` id="e-${e.key}"`:''} style="--c:${color(e.dom)}"><div class="t">${esc(e.title)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}<div class="meta"><span class="d">${esc(label(e.dom))}</span>${inList&&e.best?'<span class="badge">Best of</span>':''}<span>${fmt(e)}</span>${stars(e.rating)}${inList?e.extra.map(x=>`<span>${esc(x)}</span>`).join(''):''}</div>${inList&&e.note?`<div class="note">${esc(e.note)}</div>`:''}</li>`}
 function stars(r){if(!r)return '';const h=Math.round(r*2)/2,f=Math.floor(h),x=h>f;return `<span class="stars" aria-label="${h} of 5">${'★'.repeat(f)}${x?'½':''}<span style="opacity:.25">${'★'.repeat(5-f-x)}</span></span>`}
-function fmt(e){return e.dd?`${MON[e.mo-1]} ${e.dd}`:e.mo?MON[e.mo-1]:'Sometime'}
+function fmt(e){return e.until?`${MON[e.mo-1]} ${e.dd}–${e.until.mo==e.mo?'':MON[e.until.mo-1]+' '}${e.until.dd}`:e.dd?`${MON[e.mo-1]} ${e.dd}`:e.mo?MON[e.mo-1]:'Sometime'}
 function list(){
   const es=shown().slice().reverse().sort((a,b)=>((a.y*100+a.mo)*100+a.dd)-((b.y*100+b.mo)*100+b.dd));
   if(sort=='desc')es.reverse();
