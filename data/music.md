@@ -1,24 +1,24 @@
 Columns: date | artist | album | rating
 
-- 2026-11 | Amtrac | Dream
+- 2026-11 | Amtrac | Dream | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/f7a5235f55d84385ae85b19020daa343/500x500-000000-80-0-0.jpg
 - 2026-11 | Marsh | Home
 - 2026-09 | Bonobo | Distance in Static
 - 2026-08 | Jungle | Sunshine
 - 2026-06 | Lane 8 | Cross Pollination II
-- 2026-06 | Above & Beyond | Anjunabeats Volume 17
-- 2026-05 | Boards of Canada | Inferno
-- 2026-05 | Max Cooper | Feeling Is Structure
+- 2026-06 | Above & Beyond | Anjunabeats Volume 17 | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/3756d09db3532efdc88a49a00118d61e/500x500-000000-80-0-0.jpg
+- 2026-05 | Boards of Canada | Inferno | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/5a7986a149f65856753186de43ae58c1/500x500-000000-80-0-0.jpg
+- 2026-05 | Max Cooper | Feeling Is Structure | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/3ec7fd2c508698ebb738bbf5d852bb14/500x500-000000-80-0-0.jpg
 - 2026-05 | Genesis Owusu | REDSTAR WU & THE WORLDWIDE SCOURGE
 - 2026-04 | TOMORA | COME CLOSER
 - 2026-03 | Daniel Avery | Tremor (Midnight Versions)
 - 2026-03 | Modeselektor | Classics Vol. 1
 - 2026-03 | Sultan + Shepard | Communicate +
 - 2026-03 | Flea | Honora
-- 2026-03 | James Blake | Trying Times
+- 2026-03 | James Blake | Trying Times | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/5ff79b3810a5036120dab4e546868bb0/500x500-000000-80-0-0.jpg
 - 2026-02 | Apparat | A Hum Of Maybe
-- 2026-02 | Jody Wisternoff, James Grant | Anjunadeep 16
-- 2026 | Ninajirachi | I Love My Computer
-- 2026 | Vandelux | Closer
+- 2026-02 | Jody Wisternoff, James Grant | Anjunadeep 16 | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/e9827dc9590e6b3b4d8c01c6599190a4/500x500-000000-80-0-0.jpg
+- 2026 | Ninajirachi | I Love My Computer | | best: yes
+- 2026 | Vandelux | Closer | | best: yes
 - 2026 | James Grant | 25 Years Of Anjuna Mixed By James Grant
 - 2026 | Anjunadeep | Anjunadeep The Yearbook 2025
 - 2026 | Monolink | The Beauty Of It All
