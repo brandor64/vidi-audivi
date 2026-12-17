@@ -24,6 +24,7 @@ Columns: date | series | issue | publisher | rating
 - 2026-05 | Innards | #1-4 | Ignition Press | 3.5
 - 2026-05 | Lenore: Ghost Story | #1 | Titan Comics | 2
 - 2026-05 | Odin | #1 | Image Comics | 2
+- 2026-04 | Step by Bloody Step | TP | Image Comics | 4
 - 2026-04 | Corpse Knight | #1-6 | Image Comics | 3.5
 - 2026-04 | Head Lopper | #1 | Image Comics | 5
 - 2026-04 | Lenore: Muffin Else Matters | #1 | Titan Comics | 2
@@ -69,4 +70,3 @@ Columns: date | series | issue | publisher | rating
 - 2026-01 | Transformers | #28-29 | Image Comics | 3.5
 - 2026-01 | We're Taking Everyone Down with Us | #1-6 | Image Comics | 4
 - 2026-01 | Wiccan: Witches' Road | #2 | Marvel Comics | 2
-- 2026 | Step by Bloody Step | TP | Image Comics | 4
