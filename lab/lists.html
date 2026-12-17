@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short lists</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tracker.css?v=1">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.labbar{display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px max(5vw,16px);font-size:14px}.labbar span{display:flex;gap:14px;margin-left:auto}.labbar a{color:var(--mute);padding:6px 0}.labbar b{padding:6px 0}
+main{max-width:1080px;margin:0 auto;padding:12px max(5vw,16px) 64px}
+h1,h2,.n{font-family:"Familjen Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(38px,7vw,68px);line-height:1;margin:8px 0 32px}
+#out{columns:2 380px;column-gap:56px}
+section{break-inside:avoid;border-top:3px solid var(--c);padding:12px 0 36px}
+h2{font-size:24px;margin:0 0 10px;color:var(--c);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h2 small{font:400 14px Inter,sans-serif;color:var(--mute);letter-spacing:0}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:52px 1fr auto;gap:0 14px;align-items:center;padding:7px 0}
+.pic{width:52px;height:52px;border-radius:5px;background:var(--c);overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.videogames .pic img{object-position:50% 50%}
+.n{font-weight:700;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.by{color:var(--mute);font-size:14px}
+time{color:var(--mute);font-size:14px;white-space:nowrap}
+</style>
+</head>
+<body>
+<nav class="labbar" aria-label="Lab"></nav>
+<main><h1 id="h"></h1><div id="out"></div></main>
+<script src="../tracker.js?v=1"></script><script src="lab.js?v=1"></script>
+<script>
+const ORDER=['concerts','shibuya','music','videogames','boardgames','movies','tv','comics','trips-events'];
+lab((es,year)=>{
+  document.title=`Best of ${year}`;document.querySelector('#h').textContent=`Best of ${year}`;
+  const doms=[...new Set([...ORDER,...es.map(e=>e.dom)])];
+  document.querySelector('#out').innerHTML=doms.map(d=>{
+    const all=es.filter(e=>e.dom==d),best=all.filter(e=>e.best);if(!best.length)return '';
+    return `<section class="${esc(d)}" style="--c:${color(d)}"><h2>${esc(label(d))}<small>${best.length} of ${all.length}</small></h2><ul>${best.map(e=>
+      `<li><div class="pic">${e.cover?`<img src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</div><div><div class="n">${esc(e.title)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}</div><time>${e.mo?MON[e.mo-1]:''}</time></li>`).join('')}</ul></section>`}).join('');
+  document.querySelector('#out').addEventListener('error',ev=>ev.target.remove(),true);
+});
+</script>
+</body></html>

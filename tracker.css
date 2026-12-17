@@ -1,0 +1,4 @@
+/* Colours shared by the home page and the lab pages */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1014);--ink:light-dark(#111216,#ecebe6);--mute:light-dark(#5d6068,#a3a39c);--line:light-dark(#e3e3e0,#2a2b31);--panel:light-dark(#f5f4f0,#17181d);
+--movies:light-dark(#d62828,#ff5c5c);--shibuya:light-dark(#3a35c9,#8a86ff);--concerts:light-dark(#c2187a,#ff6bbd);--videogames:light-dark(#11865a,#3fd29a);--boardgames:light-dark(#8f4a1e,#e09a6a);--music:light-dark(#e06a00,#ffa142);--tv:light-dark(#0b7a94,#4cc5e0);--trips-events:light-dark(#2f6f9f,#7fb8e6);--comics:light-dark(#8a6a00,#e3bd3c);--other:light-dark(#6b6f78,#9da1aa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}

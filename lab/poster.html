@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineup poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* A four-ink screen print: yellow paper, coral record for a sun, teal and navy canyon (a nod to the Gorge) */
+:root{--paper:#ffc93c;--navy:#161a45;--coral:#f2513f;--teal:#178f8c;--pale:#fff0bd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--navy);color:var(--navy);font:500 16px/1.4 "Barlow Semi Condensed","Arial Narrow",sans-serif}
+.labbar{display:flex;flex-wrap:wrap;gap:4px 20px;max-width:820px;margin:0 auto;padding:8px 16px;font-size:15px}.labbar span{display:flex;gap:14px;margin-left:auto}.labbar a{color:var(--pale);padding:6px 0}.labbar b{color:#fff;padding:6px 0}
+.poster{container-type:inline-size;max-width:820px;margin:0 auto;background:var(--paper);position:relative;overflow:hidden}
+.sky{position:relative;padding:4cqw 4cqw 0;text-align:center}
+.sun{position:absolute;left:50%;top:10cqw;width:66cqw;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+ background:radial-gradient(circle closest-side,var(--paper) 0 2.6%,var(--coral) 3% 100%)}
+.sun::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 1.5cqw,rgb(255 201 60/.5) 1.5cqw 1.72cqw);mask:radial-gradient(circle closest-side,transparent 0 26%,#000 26.5% 96%,transparent 96.5%)}
+.sky>*:not(.sun){position:relative}
+.kick{font-weight:600;font-size:max(13px,2.4cqw);margin:0}
+h1{font:900 23cqw/.8 "Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase;margin:11cqw 0 1cqw;letter-spacing:-.01em}
+.yr{font:900 11cqw/1 "Big Shoulders Display","Arial Narrow",sans-serif;margin:0 0 17cqw}
+.names{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;font-weight:900;text-transform:uppercase;line-height:.98;display:flex;flex-wrap:wrap;justify-content:center;gap:.14em .42em;margin:0 0 2.4cqw}
+.names button{all:unset;cursor:pointer;overflow-wrap:anywhere;text-align:center}
+.names button:nth-child(even){color:#b3261a}
+.names button:focus-visible,.small button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.t1{font-size:11.6cqw}.t2{font-size:6.9cqw}.t3{font-size:max(19px,4.5cqw);font-weight:700}
+.hills{display:block;width:100%;height:auto;margin-top:-2cqw;margin-bottom:-3px;position:relative}
+.small{position:relative;background:var(--navy);color:var(--pale);padding:1cqw 6cqw 7cqw;text-align:center}
+.small h2{font:900 max(20px,4cqw)/1 "Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase;color:var(--paper);margin:max(22px,3.6cqw) 0 6px}
+.small p{margin:0 auto;font-size:max(15px,2.2cqw);line-height:1.42;text-wrap:balance;max-width:62ch}
+.small button{all:unset;cursor:pointer}.small p button:not(:last-child)::after{content:"/";color:#6fd3cf;margin:0 .45em 0 .5em}
+.foot{border-top:2px solid var(--teal);margin:6cqw 0 0;padding-top:3cqw;font-size:max(14px,2cqw)}
+#tip{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:min(92vw,520px);background:#fff;color:var(--navy);padding:10px 16px;border-radius:6px;font-weight:600;box-shadow:0 4px 18px rgb(0 0 0/.4);text-align:center}
+#tip:empty{display:none}
+</style>
+</head>
+<body>
+<nav class="labbar" aria-label="Lab"></nav>
+<main class="poster">
+  <div class="sky"><div class="sun"></div>
+    <p class="kick" id="kick"></p><h1>Vidi<br>Audivi</h1><p class="yr" id="yr"></p>
+    <div class="names t1" id="t1"></div><div class="names t2" id="t2"></div><div class="names t3" id="t3"></div>
+  </div>
+  <svg class="hills" viewBox="0 0 800 150" aria-hidden="true"><path fill="#178f8c" d="M0 62 70 40h62l26 18h70l34-26h84l22 22h80l40-30h96l30 26h62l24-16h100v116H0z"/><path fill="#f2513f" d="M0 98 58 82h92l34 20h104l50-22h70l36 24h110l46-26h84l30 18h86v70H0z"/><path fill="#161a45" d="M0 122 96 108h84l44 16h120l52-14h108l58 18h92l48-16h98v40H0z"/></svg>
+  <div class="small" id="small"></div>
+</main>
+<div id="tip" role="status"></div>
+<script src="../tracker.js?v=1"></script><script src="lab.js?v=1"></script>
+<script>
+// A lineup lists acts, so albums and sessions appear under their artist
+const act=e=>{const n=e.dom=='music'||e.dom=='shibuya'?e.by||e.title:e.name;return n.replace(/^The Legend of Zelda: /,'')};
+const FIRST=['concerts','trips-events','shibuya','music','videogames','movies','tv','boardgames','comics'];
+const rank=e=>{const i=FIRST.indexOf(e.dom);return i<0?99:i};
+lab((es,year)=>{
+  const $=s=>document.querySelector(s),groups=new Map();
+  // One billing per act: a highlight wins over a plain entry, then the order above
+  for(const e of es.slice().sort((a,b)=>b.best-a.best||rank(a)-rank(b))){const k=act(e).toLowerCase();groups.has(k)?groups.get(k).push(e):groups.set(k,[e])}
+  const acts=[...groups.values()],btn=g=>`<button type="button" data-i="${acts.indexOf(g)}">${esc(act(g[0]))}</button>`;
+  const top=acts.filter(g=>g[0].best),fits=n=>g=>act(g[0]).length<=n;
+  const one=top.filter(fits(16)).slice(0,5),two=top.filter(g=>!one.includes(g)).filter(fits(24)).slice(0,10),rest=top.filter(g=>!one.includes(g)&&!two.includes(g));
+  document.title=`Lineup ${year}`;$('#yr').textContent=year;
+  $('#kick').textContent=`${es.length} things seen, heard, played and read`;
+  [['#t1',one],['#t2',two],['#t3',rest]].forEach(([s,g])=>$(s).innerHTML=g.map(btn).join(''));
+  const doms=[...new Set([...FIRST,...es.map(e=>e.dom)])];
+  $('#small').innerHTML=doms.map(d=>{const g=acts.filter(g=>!g[0].best&&g[0].dom==d);return g.length?`<h2>${esc(label(d))}</h2><p>${g.map(btn).join('')}</p>`:''}).join('')+`<p class="foot">Lineup subject to change until December 31</p>`;
+  let t;document.addEventListener('click',ev=>{const b=ev.target.closest('button[data-i]');clearTimeout(t);$('#tip').textContent='';if(!b)return;
+    $('#tip').innerHTML=acts[b.dataset.i].map(e=>esc([e.by?`${e.title}, ${e.by}`:e.title,label(e.dom),day(e)].filter(Boolean).join(' · '))).join('<br>');t=setTimeout(()=>$('#tip').textContent='',6000)});
+});
+</script>
+</body></html>
