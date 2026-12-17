@@ -10,10 +10,10 @@ Columns: date | artist | album | rating
 - 2026-05-06 | Led Zeppelin | Led Zeppelin II
 - 2026-05 | Wolfmother | Wolfmother
 - 2026-04 | Martin O'Donnell & Michael Salvatori | Halo: Original Soundtrack
+- 2026-03-28 | | Birthday potpourri
 - 2026-03-28 | Funkadelic | Maggot Brain
 - 2026-03-28 | Rage Against the Machine | Rage Against the Machine
 - 2026-03-03 | Tool | Lateralus
-- 2026-03 | | Birthday potpourri
 - 2026-03 | Modest Mussorgsky | Pictures at an Exhibition
 - 2026-02-13 | Geese | Getting Killed | 4.5 | best: yes
 - 2026-02-01 | Floating Points, Pharoah Sanders & LSO | Promises | 5 | best: yes
