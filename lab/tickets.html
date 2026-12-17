@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket stubs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600;800&family=Sometype+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tracker.css?v=1"><link rel="stylesheet" href="lab.css?v=1">
+<style>
+:root{color-scheme:light}
+body{background:#20493f radial-gradient(circle at 50% 0,#2d6153,#1a3c34 900px) no-repeat;color:#e9f1e6;font:400 13px/1.4 "Sometype Mono",monospace;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:4px 12px 80px}
+h1{font:800 clamp(44px,9vw,92px)/.9 "Saira Extra Condensed",sans-serif;text-transform:uppercase;margin:10px 0 6px;text-align:center}
+.sub{text-align:center;text-wrap:balance;margin:0 0 30px}
+#out{display:flex;flex-wrap:wrap;justify-content:center;gap:0}
+.tk{--n:9px;width:340px;display:grid;grid-template-columns:78px 1fr;min-height:138px;color:#1b1a22;background:var(--p);
+ -webkit-mask:radial-gradient(circle var(--n) at 78px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at 78px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle var(--n) at 78px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at 78px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.tw{margin:8px 5px;transform:translate(var(--x),var(--y)) rotate(var(--r));filter:drop-shadow(0 4px 4px rgb(0 0 0/.45))}
+.concerts{--p:#f7a8c4}.shibuya{--p:#b9b7f2}.trips-events{--p:#a9d3ec}
+.gold{--p:linear-gradient(115deg,#d9a520 0,#f9e08a 22%,#e7b93a 40%,#fff3bd 54%,#dca829 70%,#f6d976 100%)}
+.stub{border-right:2px dashed rgb(27 26 34/.45);display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 20px/1 "Saira Extra Condensed",sans-serif;text-transform:uppercase}
+.stub b{font-size:46px;line-height:.9}.stub small{font:600 11px "Sometype Mono",monospace;margin-top:6px}
+.bd{padding:11px 14px 12px;display:flex;flex-direction:column;gap:3px}
+.top{display:flex;justify-content:space-between;font-weight:600;font-size:11px}
+.bd h2{font:800 27px/.95 "Saira Extra Condensed",sans-serif;text-transform:uppercase;margin:3px 0 0;overflow-wrap:anywhere}
+.bd h2.long{font-size:21px}
+.by{font:600 17px/1.05 "Saira Extra Condensed",sans-serif}
+.bt{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:auto;padding-top:6px;font-size:12px;line-height:1.25}
+.bar{flex:none;width:64px;height:24px;background:repeating-linear-gradient(90deg,#1b1a22 0 2px,#0000 2px 3px,#1b1a22 3px 4px,#0000 4px 7px,#1b1a22 7px 10px,#0000 10px 12px)}
+.bt img{width:30px;height:30px;border-radius:4px;flex:none}
+@media(max-width:720px){.tw{width:min(100%,360px);margin:8px 0;--x:0px}.tk{width:100%}}
+</style>
+</head>
+<body>
+<nav class="labbar" aria-label="Lab"></nav>
+<main><h1 id="h"></h1><p class="sub" id="sub"></p><div id="out"></div></main>
+<script src="../tracker.js?v=3"></script><script src="lab.js?v=2"></script>
+<script>
+lab((es,year)=>{
+  const $=s=>document.querySelector(s),KIND={concerts:'Concert',shibuya:'Listening session','trips-events':'Event'},groups=new Map();
+  // Acts seen on the same night at the same place share a ticket
+  for(const e of es.filter(e=>KIND[e.dom])){const k=e.dom=='concerts'&&e.dd&&e.place?e.date+e.place:e.key;groups.has(k)?groups.get(k).push(e):groups.set(k,[e])}
+  const t=[...groups.values()].map(g=>g.sort((a,b)=>b.best-a.best));
+  $('#h').textContent=`${year} stubs`;document.title=`Ticket stubs ${year}`;
+  $('#sub').textContent=`${t.length} nights, days and trips out. Gold means best of.`;
+  $('#out').innerHTML=t.map(g=>{const e=g[0],shib=e.dom=='shibuya'||e.stamp,[head,...rest]=g,trip=e.until&&e.dom=='trips-events';
+    const place=e.place||(e.dom=='shibuya'?'Shibuya HiFi, Seattle':''),n=hash(e.title+e.date);
+    return `<article class="tw" style="--r:${(n%70-35)/17}deg;--x:${(n>>3)%17-8}px;--y:${(n>>5)%7-3}px"><div class="tk ${esc(e.dom)}${g.some(x=>x.best)?' gold':''}"><div class="stub">${e.mo?`${MON[e.mo-1]}${e.dd?`<b>${e.dd}</b>`:''}`:'Some<br>time'}${e.until?`<small>to ${e.until.mo==e.mo?'':MON[e.until.mo-1]+' '}${e.until.dd}</small>`:`<small>${year}</small>`}</div>
+    <div class="bd"><div class="top"><span>${trip?'Trip':KIND[e.dom]}</span><span>No. ${String(n%1e5).padStart(5,'0')}</span></div><h2 class="${head.title.length>24?'long':''}">${esc(head.title)}</h2>${head.by||rest.length?`<div class="by">${esc(head.by||'with '+rest.map(x=>x.title).join(', '))}</div>`:''}
+    <div class="bt"><span>${esc(place)}</span>${shib?'<img src="../shibuya.png" alt="">':'<span class="bar"></span>'}</div></div></div></article>`}).join('');
+});
+</script>
+</body></html>

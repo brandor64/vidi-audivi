@@ -36,7 +36,7 @@ function toEntries(dom,text){
     const ttl=o.series?[o.series,o.issue&&num(o.issue)].filter(Boolean).join(' '):pick(o,['title','name','album','movie','game','artist']);let by=pick(o,['creator','artist','director','studio','by']);if(by==ttl)by='';
     const y=+m[1],mo=m[2]?+m[2]:0,dd=m[3]?+m[3]:0;
     const u=(o.until||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    return{dom,name:o.series||ttl,y,mo,dd,until:u&&dd?{mo:+u[2],dd:+u[3]}:null,date:ds,title:ttl,by,
+    return{dom,name:o.series||ttl,y,mo,dd,until:u&&dd?{mo:+u[2],dd:+u[3]}:null,date:ds,title:ttl,by,place:o.venue||o.where||"",
       rating:Math.max(0,Math.min(5,parseFloat(pick(o,['rating','stars','score']))||0)),
       note:pick(o,['note','notes','comment']),best:/^(yes|true|1)$/i.test(o.best||''),stamp:o.stamp=='shibuya',cover:/^https:\/\/[^\s"'<>]+$/.test(o.cover||'')?o.cover:'',
       extra:[o.season?(/^\d/.test(o.season)?'season '+o.season:o.season):'',o.publisher,o.venue&&o.city?o.venue+', '+o.city:o.venue||o.city,o.platform,o.players?(/player/i.test(o.players)?o.players:o.players+' players'):'',o.status&&o.status!='finished'?o.status:'',o.hours?o.hours+' h':'',o.where||o.service,o.format,o.rewatch&&/^(true|yes|1)$/i.test(o.rewatch)?'rewatch':'',o.lineup||o.openers,o.finished?'finished '+o.finished:'',o.with?'with '+o.with:''].filter(Boolean),key:Math.random().toString(36).slice(2,9)};

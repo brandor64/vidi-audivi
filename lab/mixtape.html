@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixtape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tracker.css?v=1"><link rel="stylesheet" href="lab.css?v=1">
+<style>
+:root{color-scheme:light;--ink:#22307a}
+body{background:#f2b5a0;color:#1d1b2e;font:600 15px/1.4 "Archivo Narrow",sans-serif}
+main{max-width:980px;margin:0 auto;padding:6px 14px 70px}
+svg{display:block;width:min(100%,560px);height:auto;margin:6px auto 30px;filter:drop-shadow(0 8px 10px rgb(90 30 20/.4))}
+svg .hand{font-family:"Gochi Hand",cursive}svg text{font-family:"Archivo Narrow",sans-serif;font-weight:700}
+.card{background:#fffdf7;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));box-shadow:0 6px 16px rgb(90 30 20/.35)}
+.side{padding:20px 20px 26px}.side+.side{border-left:2px dashed #d9cfc0}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h2{display:flex;align-items:center;gap:12px;font:700 17px/1 "Archivo Narrow",sans-serif;margin:0 0 8px}
+h2 b{width:42px;height:42px;border:3px solid currentColor;display:grid;place-items:center;font-size:26px}
+ol{list-style:none;margin:0;padding:0;font:400 20px/1 "Gochi Hand",cursive;color:var(--ink)}
+li{display:grid;grid-template-columns:30px 1fr auto;gap:0 8px;min-height:38px;align-items:end;border-bottom:1.5px solid #b9cbe6;padding:9px 0 4px;line-height:1.08}
+li>span:first-child,time{font:600 14px/1.2 "Archivo Narrow",sans-serif;color:#6c6a7c}
+.hi{background:linear-gradient(#0000 38%,#fff06a 38% 92%,#0000 92%);padding:0 4px;margin:0 -4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.bonus{grid-column:1/-1;border-top:2px dashed #d9cfc0}.side.bonus{border-left:0}
+.note{margin:16px 4px 0;text-align:center}
+@media(max-width:730px){.side+.side{border-left:0;border-top:2px dashed #d9cfc0}}
+@media(prefers-reduced-motion:no-preference){.reel{animation:spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes spin{to{transform:rotate(-360deg)}}}
+</style>
+</head>
+<body>
+<nav class="labbar" aria-label="Lab"></nav>
+<main><h1 id="h"></h1>
+<svg viewBox="0 0 560 356" aria-hidden="true">
+<rect x="4" y="4" width="552" height="348" rx="20" fill="#2c2a3a"/><rect x="12" y="12" width="536" height="332" rx="14" fill="#3b384d"/>
+<g fill="#1f1d29"><circle cx="28" cy="28" r="6"/><circle cx="532" cy="28" r="6"/><circle cx="28" cy="328" r="6"/><circle cx="532" cy="328" r="6"/></g>
+<rect x="44" y="30" width="472" height="222" rx="10" fill="#fffdf7"/>
+<path d="M44 112h472v36H44z" fill="#ff6f59"/><path d="M44 148h472v36H44z" fill="#ffb638"/><path d="M44 184h472v36H44z" fill="#2fa39a"/><path d="M44 220h472v22a10 10 0 0 1-10 10H54a10 10 0 0 1-10-10z" fill="#22307a"/>
+<path d="M64 90h432" stroke="#b9cbe6" stroke-width="2"/><rect x="58" y="42" width="34" height="34" fill="none" stroke="#1d1b2e" stroke-width="3"/><text x="75" y="69" text-anchor="middle" font-size="27">A</text>
+<text class="hand" id="lbl" x="106" y="80" font-size="40" fill="#22307a" style="font-weight:400"></text>
+<rect x="140" y="128" width="280" height="84" rx="42" fill="#2c2a3a"/><rect x="226" y="142" width="108" height="56" rx="6" fill="#151420"/><path d="M226 142h44q-14 28 0 56h-44z" fill="#5b3a2c"/><path d="M334 142h-18q6 28 0 56h18z" fill="#5b3a2c"/>
+<g class="reel"><circle cx="184" cy="170" r="28" fill="#fffdf7"/><circle cx="184" cy="170" r="17" fill="#2c2a3a"/><path d="M184 150v12M184 178v12M164 170h12M192 170h12" stroke="#fffdf7" stroke-width="6"/></g>
+<g class="reel"><circle cx="376" cy="170" r="28" fill="#fffdf7"/><circle cx="376" cy="170" r="17" fill="#2c2a3a"/><path d="M376 150v12M376 178v12M356 170h12M384 170h12" stroke="#fffdf7" stroke-width="6"/></g>
+<path d="M112 344 130 274h300l18 70z" fill="#2c2a3a"/><g fill="#14131c"><circle cx="168" cy="322" r="10"/><circle cx="392" cy="322" r="10"/><rect x="222" y="314" width="16" height="16"/><rect x="322" y="314" width="16" height="16"/></g>
+</svg>
+<div class="card" id="out"></div><p class="note" id="note"></p></main>
+<script src="../tracker.js?v=3"></script><script src="lab.js?v=2"></script>
+<script>
+lab((es,year)=>{
+  const $=s=>document.querySelector(s),TAG={concerts:'live',shibuya:'Shibuya',music:''};
+  // A mixtape is for music: albums, Shibuya sessions and concerts, in the order they happened
+  const t=es.filter(e=>e.dom in TAG).reverse();
+  $('#h').textContent=document.title=`The ${year} mixtape`;$('#lbl').textContent=`Vidi Audivi ${year}`;
+  const li=(e,i)=>{const s=e.by?`${e.by} - ${e.title}`:e.title;return `<li><span>${i+1}</span><span><span class="${e.best?'hi':''}">${esc(s)}</span>${TAG[e.dom]?` (${TAG[e.dom]})`:''}</span><time>${e.mo?MON[e.mo-1]:''}</time></li>`};
+  const side=(b,name,l,c='')=>l.length?`<section class="side ${c}"><h2><b>${b}</b>${name}</h2><ol>${l.map(li).join('')}</ol></section>`:'';
+  $('#out').innerHTML=side('A','January to June',t.filter(e=>e.mo&&e.mo<7))+side('B','July to December',t.filter(e=>e.mo>6))+side('+','Bonus tracks, any time',t.filter(e=>!e.mo),'bonus');
+  $('#note').textContent=`${t.length} tracks. Highlighted ones are best of.`;
+});
+</script>
+</body></html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comic page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tracker.css?v=1"><link rel="stylesheet" href="lab.css?v=1">
+<style>
+:root{color-scheme:light}
+body{background:#2b2e83;color:#111;font:700 15px/1.35 "Comic Neue",cursive}
+.labbar{color:#fff}
+main{max-width:860px;margin:0 auto;padding:0 10px 60px}
+.pg{background:#fff;padding:12px;margin:0 0 22px;box-shadow:0 6px 18px rgb(0 0 0/.4)}
+.cover{background:#ffd81f radial-gradient(#ff8a1f 28%,#0000 30%) 0 0/13px 13px;border:5px solid #111;padding:26px 16px 22px;text-align:center}
+h1{font:400 clamp(58px,15vw,136px)/.86 Bangers,cursive;margin:0;color:#e8262a;letter-spacing:.01em;-webkit-text-stroke:2px #111;text-shadow:4px 4px 0 #111;transform:rotate(-3deg)}
+.cover p{display:inline-block;background:#fff;border:3px solid #111;margin:26px 0 0;padding:6px 14px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.pn{border:4px solid #111;position:relative;overflow:hidden;min-height:250px;background:var(--b) radial-gradient(rgb(255 255 255/.45) 26%,#0000 28%) 0 0/11px 11px;display:flex;flex-direction:column;justify-content:flex-end}
+.pn.w6{min-height:min(52vw,380px)}
+.pn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:contrast(1.25) saturate(1.35)}
+.pn>img+*{z-index:1}.dots{position:absolute;inset:0;background:radial-gradient(rgb(0 0 0/.34) 24%,#0000 27%) 0 0/5px 5px;mix-blend-mode:multiply;pointer-events:none}
+.cap{position:absolute;z-index:3;top:0;left:0;background:#ffe45c;border:solid #111;border-width:0 3px 3px 0;padding:7px 12px;font:400 clamp(17px,3.4vw,23px)/1.1 Bangers,cursive;letter-spacing:.03em;max-width:88%}
+.ttl{position:relative;z-index:2;background:#fff;border-top:4px solid #111;padding:7px 10px;line-height:1.2}.ttl small{display:block;font-size:13px}
+.sfx{position:absolute;z-index:2;right:4%;bottom:74px;font:400 clamp(30px,7vw,58px)/1 Bangers,cursive;color:#ffe01f;-webkit-text-stroke:1.5px #111;text-shadow:3px 3px 0 #111;transform:rotate(-10deg);letter-spacing:.02em}
+.pn.txt{background:var(--b);justify-content:flex-start;padding:14px;gap:9px}
+.pn.txt.first{padding-top:56px}
+.bub{background:#fff;border:3px solid #111;border-radius:18px;padding:9px 13px;position:relative}
+.bub b{font:400 18px/1 Bangers,cursive;letter-spacing:.04em;display:block;margin-bottom:3px}
+.bub::after{content:"";position:absolute;left:26px;bottom:-12px;border:6px solid #0000;border-top-color:#111}
+.end{font:400 40px/1 Bangers,cursive;text-align:right;margin:10px 4px 0}
+@media(max-width:560px){.pn{min-height:190px}.pn.txt{grid-column:1/-1!important;min-height:0}.pn:has(+.txt){grid-column:1/-1!important}.pn.w3:has(+.txt){min-height:240px}.sfx{bottom:66px}}
+</style>
+</head>
+<body>
+<nav class="labbar" aria-label="Lab"></nav>
+<main id="out"></main>
+<script src="../tracker.js?v=3"></script><script src="lab.js?v=2"></script>
+<script>
+const SFX={concerts:'BOOM!',shibuya:'HUSH...',music:'LA LA LA!',videogames:'PEW PEW!',boardgames:'ROLL!',comics:'FWIP!','trips-events':'ZOOM!',movies:'ACTION!',tv:'CLICK!'};
+const SAYS={concerts:'Saw live',shibuya:'Heard at Shibuya',music:'On repeat',videogames:'Played',boardgames:'On the table',comics:'Read','trips-events':'Went to',movies:'Watched',tv:'Binged'};
+const OPEN=['It began in January...','Then came February...','March!','Meanwhile, in April...','May arrived...','June, at last...','Suddenly, July!','August heated up...','Later, in September...','October crept in...','November...','And so, December...'];
+const INK=['#4fb7e8','#f7a6c1','#8fd16a','#ffb23e','#b99be8','#5fd0b8'];
+lab((es,year)=>{
+  document.title=`${year}: the comic`;let sfx='',n=0;
+  const page=(list,open)=>{
+    const best=list.filter(e=>e.best),rest=list.filter(e=>!e.best);
+    const bub=[...new Set(rest.map(e=>e.dom))].map(d=>{const g=rest.filter(e=>e.dom==d),name=e=>d=='comics'?e.name:e.title;
+      return `<div class="bub"><b>${esc(SAYS[d]||label(d))}</b>${esc(g.slice(0,7).map(name).join(', '))}${g.length>7?` and ${g.length-7} more!`:''}</div>`}).join('');
+    const pn=[...best,...(bub?[null]:[])];
+    // An odd panel out gets the full width; the rest pair up, taking turns to be the wide one
+    const span=i=>{const odd=pn.length%2;if(odd&&!i)return 6;const k=i-odd,wide=(k>>1)%2==0;return pn.length-i<=2&&bub&&k%2==0?3:pn.length-i==1&&bub?3:(k%2==0)==wide?4:2};
+    return `<section class="pg"><div class="grid">${pn.map((e,i)=>{const w=span(i),cap=i?'':`<div class="cap">${open}</div>`,b=INK[n++%INK.length];
+      if(!e)return `<div class="pn txt${i?'':' first'}" style="grid-column:span ${w};--b:${b}">${cap}${bub}</div>`;
+      const boom=SFX[e.dom]&&SFX[e.dom]!=sfx?`<div class="sfx">${SFX[e.dom]}</div>`:'';sfx=SFX[e.dom];
+      return `<div class="pn w${w}" style="grid-column:span ${w};--b:${b}">${e.cover?`<img src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="dots"></div>`:''}${cap}${boom}<div class="ttl">${esc(e.title)}${e.by?`<small>${esc(e.by)}</small>`:''}</div></div>`}).join('')}</div></section>`};
+  const asc=es.slice().reverse(),now=new Date();
+  document.querySelector('#out').innerHTML=`<header class="pg"><div class="cover"><h1>Vidi Audivi!</h1><p>The ${year} issue: ${es.length} amazing entries!</p></div></header>`+
+    MON.map((_,i)=>{const l=asc.filter(e=>e.mo==i+1);return l.length?page(l,OPEN[i]):''}).join('')+
+    (asc.some(e=>!e.mo)?page(asc.filter(e=>!e.mo),'And sometime that year...'):'')+
+    `<div class="end" style="color:#fff">${year<now.getFullYear()?'The end!':'To be continued...'}</div>`;
+  document.querySelector('#out').addEventListener('error',ev=>{ev.target.nextElementSibling?.remove();ev.target.remove()},true);
+});
+</script>
+</body></html>

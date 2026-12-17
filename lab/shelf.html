@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The shelf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tracker.css?v=1"><link rel="stylesheet" href="lab.css?v=1">
+<style>
+:root{--row:196px;--board:20px;color-scheme:light}
+body{background:#5f8a94;color:#fff;font:500 16px/1.4 "Barlow Condensed",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:4px 0 70px}
+h1{font:600 clamp(34px,6vw,58px)/1.05 Fraunces,serif;margin:10px 16px 2px}
+.sub{margin:0 16px 22px;font-size:18px}
+section{margin:0 0 34px}
+h2{display:inline-block;margin:0 16px 10px;font:700 17px/1 "Barlow Condensed",sans-serif;background:#e8c77a;color:#37270f;padding:7px 12px;border-radius:3px;box-shadow:inset 0 0 0 1px #b08f43}
+.shelf{display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-start;gap:var(--board) 2px;padding:0 14px var(--board);
+ background:repeating-linear-gradient(#0000 0 var(--row),#dba765 var(--row) calc(var(--row) + 5px),#b98246 calc(var(--row) + 5px) calc(var(--row) + var(--board)));box-shadow:0 10px 12px -8px rgb(0 0 0/.45)}
+.it{all:unset;cursor:pointer;height:var(--row);display:flex;align-items:flex-end;transition:transform .15s}
+.it:hover{transform:translateY(-8px)}.it:focus-visible{outline:3px solid #fff}
+.sp{height:var(--h);width:var(--w);background:var(--k);color:var(--t);writing-mode:vertical-rl;display:flex;align-items:center;padding:9px 0;border-radius:2px 2px 0 0;font-weight:600;font-size:var(--f);line-height:1;box-shadow:inset 2px 0 0 rgb(255 255 255/.22),inset -3px 0 4px rgb(0 0 0/.28);overflow:hidden}
+.sp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:0}
+.sp.band::after{content:"";margin-top:auto;width:100%;height:12px;background:var(--t);opacity:.75;flex:none}
+.fc{height:var(--h);width:var(--w);margin:0 7px;background:var(--c);position:relative;box-shadow:3px 2px 7px rgb(0 0 0/.45);padding:10px;font-weight:700;font-size:19px;line-height:1.05;overflow:hidden}
+@media(max-width:560px){.sq{width:150px;height:150px}}
+.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+</style>
+</head>
+<body>
+<nav class="labbar" aria-label="Lab"></nav>
+<main><h1 id="h"></h1><p class="sub">Everything you took home. Your best of are facing out. Tap anything to see what it is.</p><div id="out"></div></main>
+<script src="../tracker.js?v=3"></script><script src="lab.js?v=2"></script>
+<script>
+const INKS=[['#1f2a44','#f2e6c8'],['#c8402f','#fff0dc'],['#efe6d2','#2a2723'],['#e2a12b','#2b1c08'],['#2f6b4f','#e9f2d9'],['#15151a','#f4c542'],['#7a3b69','#fbe3ee'],['#d8dde0','#20303c'],['#2b7fa3','#eef8fb'],['#8c2430','#f6dfc0'],['#f07f4f','#2a1208'],['#46506b','#e6eaf5']];
+// Spine height and width, text size, and the size facing out
+const KIND={music:[172,15,14,164,164],comics:[166,15,13,112,170],videogames:[150,21,14,118,168],boardgames:[168,40,21,150,150],movies:[158,20,14,112,166],tv:[158,28,15,112,166]};
+lab((es,year)=>{
+  const $=s=>document.querySelector(s);$('#h').textContent=document.title=`The ${year} shelf`;
+  let last=-1;const mine=es.filter(e=>KIND[e.dom]);
+  $('#out').innerHTML=['music','videogames','boardgames','movies','tv','comics'].map(d=>{
+    const g=mine.filter(e=>e.dom==d);if(!g.length)return '';const[h,w,f,fw,fh]=KIND[d];
+    return `<section style="--c:${color(d)}"><h2>${esc(label(d))}</h2><div class="shelf">${g.map(e=>{const n=hash(e.title);let c=n%INKS.length;if(c==last)c=(c+5)%INKS.length;last=c;const[k,t]=INKS[c],i=mine.indexOf(e);
+      return `<button type="button" class="it" data-i="${i}" aria-label="${esc(info(e))}">${e.best?`<span class="fc${fw==fh?' sq':''}" style="--w:${fw}px;--h:${fh}px">${esc(e.title)}${e.cover?`<img src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</span>`
+        :`<span class="sp${n%3?'':' band'}" style="--k:${k};--t:${t};--f:${f}px;--h:${h+(n>>4)%16}px;--w:${w+(n>>8)%7}px"><span>${esc(e.title)}</span></span>`}</button>`}).join('')}</div></section>`}).join('');
+  $('#out').addEventListener('error',ev=>ev.target.remove(),true);
+  document.onclick=ev=>{const b=ev.target.closest('[data-i]');tip(b?info(mine[b.dataset.i]):'')};
+});
+</script>
+</body></html>

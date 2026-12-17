@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The year as a record</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tracker.css?v=1"><link rel="stylesheet" href="lab.css?v=1">
+<style>
+body{background:#0e4d52;color:#eaf4ee;font:400 16px/1.5 Outfit,system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:0 10px 60px;text-align:center}
+h1{font:400 clamp(30px,6vw,52px)/1.05 Righteous,sans-serif;margin:10px 0 4px}
+p{margin:0 auto 6px;max-width:46ch;color:#b9d8d0}
+svg{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
+svg text{font-family:Righteous,sans-serif}
+.dot{transition:opacity .2s}.off{opacity:.1}
+#key{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+#key button{font:600 15px Outfit,sans-serif;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;border:0;background:#0a3a3e;color:inherit;cursor:pointer}
+#key button[aria-pressed=true]{background:#eaf4ee;color:#0a3a3e}
+#key i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+</style>
+</head>
+<body>
+<nav class="labbar" aria-label="Lab"></nav>
+<main><h1 id="h"></h1><p>January starts at the top and the year plays clockwise. Each groove is a category, each dot is something you logged, and the ringed ones are your best of. Dots around the label have no month. Tap any dot.</p>
+<svg viewBox="0 0 1000 1000" id="disc" role="img" aria-label="Every entry of the year arranged by month around a vinyl record"></svg>
+<div id="key" role="group" aria-label="Show one category"></div></main>
+<script src="../tracker.js?v=3"></script><script src="lab.js?v=2"></script>
+<script>
+lab((es,year)=>{
+  const $=s=>document.querySelector(s),C=500,RIM=452,LABEL=112;
+  $('#h').textContent=document.title=`${year} on record`;
+  const at=(r,deg)=>[C+r*Math.sin(deg*Math.PI/180),C-r*Math.cos(deg*Math.PI/180)].map(n=>n.toFixed(1));
+  const doms=[...new Set(es.map(e=>e.dom))].sort((a,b)=>es.filter(e=>e.dom==b).length-es.filter(e=>e.dom==a).length);
+  const dated=doms.filter(d=>es.some(e=>e.dom==d&&e.mo)),loose=es.filter(e=>!e.mo);
+  // Biggest category on the outside where there is most room; shrink the dots until every groove fits
+  let size=23,dots;
+  for(;;size--){let r=RIM-14;dots=[];
+    for(const d of dated){
+      let used=0;
+      for(let m=1;m<=12;m++){const left=es.filter(e=>e.dom==d&&e.mo==m).reverse();let row=0;
+        while(left.length){const rr=r-size/2-row*size,fit=Math.max(1,Math.floor(27*Math.PI/180*rr/size)),now=left.splice(0,fit),step=size/rr*180/Math.PI;
+          now.forEach((e,i)=>dots.push({e,p:at(rr,(m-.5)*30+(i-(now.length-1)/2)*step)}));row++}
+        used=Math.max(used,row)}
+      r-=used*size+11}
+    if(r>LABEL+46||size<9)break}
+  loose.forEach((e,i)=>dots.push({e,p:at(LABEL+22,i*360/loose.length)}));
+  const now=new Date(),turn=now.getFullYear()==year?(now.getMonth()+(now.getDate()-1)/31)*30:null;
+  const grooves=Array.from({length:40},(_,i)=>`<circle cx="500" cy="500" r="${LABEL+40+i*7.6}" fill="none" stroke="#2b2b31" stroke-width="1"/>`).join('');
+  $('#disc').innerHTML=`<circle cx="500" cy="508" r="${RIM+6}" fill="#08363a"/><circle cx="500" cy="500" r="${RIM}" fill="#141417"/>${grooves}`+
+    MON.map((m,i)=>{const[a,b]=[at(LABEL+42,i*30),at(RIM,i*30)],[x,y]=at(RIM+24,(i+.5)*30),rot=(i+.5)*30,flip=rot>90&&rot<270;
+      return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#34343c" stroke-width="2"/><text x="${x}" y="${y}" fill="#eaf4ee" font-size="27" text-anchor="middle" dominant-baseline="central" transform="rotate(${flip?rot+180:rot} ${x} ${y})">${m}</text>`}).join('')+
+    (turn==null?'':`<g transform="rotate(${turn} 500 500)"><line x1="500" y1="${C-RIM-6}" x2="500" y2="${C-LABEL-44}" stroke="#e9c46a" stroke-width="4"/><circle cx="500" cy="${C-LABEL-44}" r="7" fill="#e9c46a"/><title>Today</title></g>`)+
+    `<circle cx="500" cy="500" r="${LABEL}" fill="#f0543c"/><circle cx="500" cy="500" r="${LABEL-9}" fill="none" stroke="#ffd9b8" stroke-width="2"/><text x="500" y="466" text-anchor="middle" font-size="50" fill="#fff4e4">${year}</text><text x="500" y="556" text-anchor="middle" font-size="21" fill="#fff4e4">${es.length} tracks</text><circle cx="500" cy="500" r="11" fill="#0e4d52"/>`+
+    dots.map((d,i)=>`<circle class="dot" data-i="${i}" cx="${d.p[0]}" cy="${d.p[1]}" r="${size*.4}" fill="${color(d.e.dom)}" ${d.e.best?'stroke="#fff" stroke-width="4"':''}/>`).join('');
+  $('#key').innerHTML=doms.map(d=>`<button type="button" data-d="${esc(d)}" aria-pressed="false" style="--c:${color(d)}"><i></i>${esc(label(d))}</button>`).join('');
+  let only='';
+  $('#key').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;only=only==b.dataset.d?'':b.dataset.d;
+    document.querySelectorAll('#key button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d==only));
+    document.querySelectorAll('.dot').forEach(c=>c.classList.toggle('off',!!only&&dots[c.dataset.i].e.dom!=only))};
+  // Dots are small on a phone, so a tap picks the nearest one
+  $('#disc').onclick=ev=>{const b=$('#disc').getBoundingClientRect(),k=1000/b.width,x=(ev.clientX-b.left)*k,y=(ev.clientY-b.top)*k;let hit=null,near=55;
+    for(const d of dots){if(only&&d.e.dom!=only)continue;const n=Math.hypot(d.p[0]-x,d.p[1]-y);if(n<near){near=n;hit=d}}
+    tip(hit?info(hit.e):'')};
+});
+</script>
+</body></html>
