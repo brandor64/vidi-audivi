@@ -202,7 +202,7 @@ function render(){
     const es=yr.filter(e=>e.dom==d);
     const dim=doms.size&&!doms.has(d);
     return `<div class="row${dim?' dim':''}" style="--c:${color(d)}"><div class="lab"><span class="sw"></span>${esc(label(d))}</div>`+
-      MON.map((_,i)=>`<div class="cell">${es.filter(e=>(e.mo||1)==i+1).map(e=>`<button class="tick" data-k="${e.key}" title="${esc(e.title)}" aria-label="${esc(e.title)}" style="${sh.has(e.key)?'':'opacity:.25'}"></button>`).join('')}</div>`).join('')+
+      MON.map((_,i)=>`<div class="cell">${es.filter(e=>e.mo==i+1).map(e=>`<button class="tick" data-k="${e.key}" title="${esc(e.title)}" aria-label="${esc(e.title)}" style="${sh.has(e.key)?'':'opacity:.25'}"></button>`).join('')}</div>`).join('')+
       `<div class="cnt">${es.length}</div></div>`}).join('');
   $('#chips').innerHTML=`<button type="button" class="chip" data-d="" aria-pressed="${!doms.size}">All</button>`+dl.map(d=>`<button type="button" class="chip" data-d="${esc(d)}" aria-pressed="${doms.has(d)}" style="--c:${color(d)}"><span class="sw"></span>${esc(label(d))}</button>`).join('');
   list();
@@ -210,7 +210,7 @@ function render(){
 function stars(r){if(!r)return '';const f=Math.round(r);return `<span class="stars" aria-label="${r} of 5">${'★'.repeat(f)}<span style="opacity:.25">${'★'.repeat(5-f)}</span></span>`}
 function fmt(e){return e.dd?`${MON[e.mo-1]} ${e.dd}`:e.mo?MON[e.mo-1]:'Sometime'}
 function list(){
-  const es=shown().sort((a,b)=>((a.y*100+a.mo)*100+a.dd)-((b.y*100+b.mo)*100+b.dd));
+  const es=shown().slice().reverse().sort((a,b)=>((a.y*100+a.mo)*100+a.dd)-((b.y*100+b.mo)*100+b.dd));
   if(sort=='desc')es.reverse();
   if(!all.length){$('#list').innerHTML=`<p class="empty">Nothing logged yet.</p>`;return}
   if(!es.length){$('#list').innerHTML=`<p class="empty">Nothing matches. Try another year, domain or search.</p>`;return}
