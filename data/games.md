@@ -19,7 +19,7 @@ Columns: date | title | platform | status | rating
 - 2026 | Deep Rock Galactic | Xbox
 - 2026 | Stray | Xbox
 - 2026 | Castle Crashers Remastered | Xbox
-- 2026 | Shinobi: Art of Vengeance | Xbox
+- 2026 | Shinobi: Art of Vengeance | Xbox | | 4
 - 2026 | Shape of Dreams | Xbox
 - 2026 | Warhammer 40,000: Darktide | Xbox
 - 2026 | DOOM Eternal | Xbox | | 5
