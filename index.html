@@ -72,7 +72,9 @@ li.flash{outline:3px solid var(--c)}
 .best li{padding:0;border-radius:8px;aspect-ratio:1;background:none}
 .best li::before{display:none}
 .tile{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:10px;border:0;border-radius:8px;overflow:hidden;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c);color:var(--bg);font:700 17px/1.12 "Familjen Grotesk",Inter,sans-serif;overflow-wrap:anywhere}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.tile.videogames img{object-position:50% 50%}
+.tile img:not(.on),.tile img:not(.on)+.cap{opacity:0}
 .tile .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 7px;font-size:14px;color:#fff;background:linear-gradient(transparent,rgb(0 0 0/.78))}
 .best li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c);pointer-events:none}
 .tile:focus-visible{outline-offset:-3px}
@@ -224,7 +226,7 @@ function render(){
   list();
 }
 // The title sits under the picture, so it shows when there is no cover or it fails to load
-function tile(e){const cap=e.dom=='concerts'||e.dom=='trips-events';return `<li style="--c:${color(e.dom)}"><button type="button" class="tile" data-k="${e.key}" title="${esc(e.title+(e.by?', '+e.by:''))}" aria-label="${esc(e.title+(e.by?', '+e.by:'')+', '+label(e.dom))}"><span>${esc(e.title)}</span>${e.cover?`<img src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">${cap?`<span class="cap">${esc(e.title)}</span>`:''}`:''}</button></li>`}
+function tile(e){const cap=e.dom=='concerts'||e.dom=='trips-events';return `<li style="--c:${color(e.dom)}"><button type="button" class="tile ${esc(e.dom)}" data-k="${e.key}" title="${esc(e.title+(e.by?', '+e.by:''))}" aria-label="${esc(e.title+(e.by?', '+e.by:'')+', '+label(e.dom))}"><span>${esc(e.title)}</span>${e.cover?`<img src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">${cap?`<span class="cap">${esc(e.title)}</span>`:''}`:''}</button></li>`}
 function card(e){return `<li id="e-${e.key}" style="--c:${color(e.dom)}"><div class="t">${esc(e.title)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}<div class="meta"><span class="d">${esc(label(e.dom))}</span>${e.best?'<span class="badge">Best of</span>':''}<span>${fmt(e)}</span>${stars(e.rating)}${e.extra.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${e.note?`<div class="note">${esc(e.note)}</div>`:''}</li>`}
 function stars(r){if(!r)return '';const h=Math.round(r*2)/2,f=Math.floor(h),x=h>f;return `<span class="stars" aria-label="${h} of 5">${'★'.repeat(f)}${x?'½':''}<span style="opacity:.25">${'★'.repeat(5-f-x)}</span></span>`}
 function fmt(e){return e.until?`${MON[e.mo-1]} ${e.dd}–${e.until.mo==e.mo?'':MON[e.until.mo-1]+' '}${e.until.dd}`:e.dd?`${MON[e.mo-1]} ${e.dd}`:e.mo?MON[e.mo-1]:'Sometime'}
@@ -239,6 +241,7 @@ function list(){
 
 $('#years').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;year=b.dataset.y=='all'?'all':+b.dataset.y;save();render()});
 $('#chips').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset.d;if('best' in b.dataset)best=!best;else if(!d){doms.clear();best=false}else doms.has(d)?doms.delete(d):doms.add(d);render()});
+$('#best').addEventListener('load',ev=>ev.target.classList.add('on'),true);
 $('#best').addEventListener('error',ev=>{const i=ev.target;if(i.tagName=='IMG'){i.nextElementSibling?.remove();i.remove()}},true);
 const jump=ev=>{const b=ev.target.closest('.tick,.tile');if(!b)return;q='';$('#q').value='';doms.clear();best=false;render();const li=document.getElementById('e-'+b.dataset.k);if(li){li.scrollIntoView({behavior:'smooth',block:'center'});li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),1600)}};
 $('#strip').addEventListener('click',jump);$('#best').addEventListener('click',jump);
