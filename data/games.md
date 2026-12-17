@@ -1,5 +1,6 @@
 Columns: date | title | platform | status | rating
 
+- 2026 | The Legend of Zelda: Ocarina of Time | Switch | finished | 5
 - 2026 | Stick Fight: The Game | Switch
 - 2026 | FAITH: The Unholy Trinity | Switch
 - 2026 | Ultimate Sheep Raccoon | Xbox
