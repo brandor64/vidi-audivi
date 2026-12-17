@@ -78,6 +78,13 @@ li.flash{outline:3px solid var(--c)}
 .tile .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 7px;font-size:14px;color:#fff;background:linear-gradient(transparent,rgb(0 0 0/.78))}
 .best li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c);pointer-events:none}
 .tile:focus-visible{outline-offset:-3px}
+/* Round = a record heard at Shibuya; square = an album sleeve */
+.sw.shibuya,.chip .sw.shibuya{border-radius:50%;background:radial-gradient(circle,var(--bg) 0 17%,var(--c) 19%)}
+.meta .sw{width:11px;height:11px;display:inline-block;margin-right:5px;vertical-align:-1px}
+.tick.shibuya{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 15%,var(--c) 19%)}
+.best li.shibuya{border-radius:50%}
+.best li.shibuya::after{inset:0;height:auto;border-radius:50%;border:5px solid #17171a;background:radial-gradient(circle,var(--bg) 0 4.5%,#17171a 5.5% 8%,transparent 9%)}
+.tile.shibuya{border-radius:50%;align-items:center;justify-content:center;text-align:center;padding:14% 12% 52%;font-size:15px}
 .badge{background:var(--c);color:var(--bg);font-weight:600;border-radius:4px;padding:0 6px}
 .empty{padding:40px 0;color:var(--mute)}
 footer.band{border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 48px;font-size:15px}
@@ -86,7 +93,7 @@ pre{background:var(--panel);padding:12px 14px;border-radius:8px;font-size:13px;o
 .src{font-size:13px;color:var(--mute);margin-top:10px}
 .file{position:relative;display:inline-flex;align-items:center}
 .file input{position:absolute;inset:0;opacity:0;cursor:pointer}
-@media(max-width:700px){.row{grid-template-columns:6.2em repeat(12,minmax(0,1fr)) 2.2em}.lab{font-size:13px}.tick{width:6px;height:14px}.cnt{font-size:16px}}
+@media(max-width:700px){.row{grid-template-columns:6.2em repeat(12,minmax(0,1fr)) 2.2em}.lab{font-size:13px}.tick{width:6px;height:14px}.tick.shibuya{width:9px;height:9px}.cnt{font-size:16px}}
 @media(max-width:600px){.best ol{grid-template-columns:repeat(4,1fr);gap:6px}.tile{font-size:13px;padding:7px}.tile .cap{font-size:11px;padding:16px 5px 6px}.month{grid-template-columns:1fr}.month h2{margin-bottom:10px}.month h2 small{display:inline;margin-left:8px}ol{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.tick{transition:transform .15s}}
 </style>
@@ -216,18 +223,18 @@ function render(){
   $('#strip').innerHTML=`<div class="row head"><div></div>${MON.map(m=>`<div>${m}</div>`).join('')}<div></div></div>`+dl.map(d=>{
     const es=yr.filter(e=>e.dom==d);
     const dim=doms.size&&!doms.has(d);
-    return `<div class="row${dim?' dim':''}" style="--c:${color(d)}"><div class="lab"><span class="sw"></span>${esc(label(d))}</div>`+
-      MON.map((_,i)=>`<div class="cell">${es.filter(e=>e.mo==i+1).map(e=>`<button class="tick" data-k="${e.key}" title="${esc(e.title)}" aria-label="${esc(e.title)}" style="${sh.has(e.key)?'':'opacity:.25'}"></button>`).join('')}</div>`).join('')+
+    return `<div class="row${dim?' dim':''}" style="--c:${color(d)}"><div class="lab"><span class="sw ${esc(d)}"></span>${esc(label(d))}</div>`+
+      MON.map((_,i)=>`<div class="cell">${es.filter(e=>e.mo==i+1).map(e=>`<button class="tick ${esc(d)}" data-k="${e.key}" title="${esc(e.title)}" aria-label="${esc(e.title)}" style="${sh.has(e.key)?'':'opacity:.25'}"></button>`).join('')}</div>`).join('')+
       `<div class="cnt">${es.length}</div></div>`}).join('');
-  $('#chips').innerHTML=`<button type="button" class="chip" data-d="" aria-pressed="${!doms.size&&!best}">All</button>`+(yr.some(e=>e.best)?`<button type="button" class="chip" data-best aria-pressed="${best}">Best of</button>`:'')+dl.map(d=>`<button type="button" class="chip" data-d="${esc(d)}" aria-pressed="${doms.has(d)}" style="--c:${color(d)}"><span class="sw"></span>${esc(label(d))}</button>`).join('');
+  $('#chips').innerHTML=`<button type="button" class="chip" data-d="" aria-pressed="${!doms.size&&!best}">All</button>`+(yr.some(e=>e.best)?`<button type="button" class="chip" data-best aria-pressed="${best}">Best of</button>`:'')+dl.map(d=>`<button type="button" class="chip" data-d="${esc(d)}" aria-pressed="${doms.has(d)}" style="--c:${color(d)}"><span class="sw ${esc(d)}"></span>${esc(label(d))}</button>`).join('');
   const bs=yr.filter(e=>e.best&&(!doms.size||doms.has(e.dom))).sort((a,b)=>(b.y*1e4+b.mo*100+b.dd)-(a.y*1e4+a.mo*100+a.dd));
   $('#best').hidden=best||!bs.length;
   $('#best').innerHTML=`<h2>Best of ${year=='all'?'all years':year}</h2><ol>${bs.map(tile).join('')}</ol>`;
   list();
 }
 // The title sits under the picture, so it shows when there is no cover or it fails to load
-function tile(e){const cap=e.dom=='concerts'||e.dom=='trips-events';return `<li style="--c:${color(e.dom)}"><button type="button" class="tile ${esc(e.dom)}" data-k="${e.key}" title="${esc(e.title+(e.by?', '+e.by:''))}" aria-label="${esc(e.title+(e.by?', '+e.by:'')+', '+label(e.dom))}"><span>${esc(e.title)}</span>${e.cover?`<img src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">${cap?`<span class="cap">${esc(e.title)}</span>`:''}`:''}</button></li>`}
-function card(e){return `<li id="e-${e.key}" style="--c:${color(e.dom)}"><div class="t">${esc(e.title)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}<div class="meta"><span class="d">${esc(label(e.dom))}</span>${e.best?'<span class="badge">Best of</span>':''}<span>${fmt(e)}</span>${stars(e.rating)}${e.extra.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${e.note?`<div class="note">${esc(e.note)}</div>`:''}</li>`}
+function tile(e){const cap=e.dom=='concerts'||e.dom=='trips-events';return `<li class="${esc(e.dom)}" style="--c:${color(e.dom)}"><button type="button" class="tile ${esc(e.dom)}" data-k="${e.key}" title="${esc(e.title+(e.by?', '+e.by:''))}" aria-label="${esc(e.title+(e.by?', '+e.by:'')+', '+label(e.dom))}"><span>${esc(e.title)}</span>${e.cover?`<img src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">${cap?`<span class="cap">${esc(e.title)}</span>`:''}`:''}</button></li>`}
+function card(e){return `<li id="e-${e.key}" style="--c:${color(e.dom)}"><div class="t">${esc(e.title)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}<div class="meta"><span class="d">${e.dom=='shibuya'||e.dom=='music'?`<span class="sw ${e.dom}"></span>`:''}${esc(label(e.dom))}</span>${e.best?'<span class="badge">Best of</span>':''}<span>${fmt(e)}</span>${stars(e.rating)}${e.extra.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${e.note?`<div class="note">${esc(e.note)}</div>`:''}</li>`}
 function stars(r){if(!r)return '';const h=Math.round(r*2)/2,f=Math.floor(h),x=h>f;return `<span class="stars" aria-label="${h} of 5">${'★'.repeat(f)}${x?'½':''}<span style="opacity:.25">${'★'.repeat(5-f-x)}</span></span>`}
 function fmt(e){return e.until?`${MON[e.mo-1]} ${e.dd}–${e.until.mo==e.mo?'':MON[e.until.mo-1]+' '}${e.until.dd}`:e.dd?`${MON[e.mo-1]} ${e.dd}`:e.mo?MON[e.mo-1]:'Sometime'}
 function list(){
