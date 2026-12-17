@@ -16,6 +16,7 @@ Columns: date | title | platform | status | rating
 - 2026-06 | Subnautica 2 | Xbox
 - 2026-06 | Sledding Game | Xbox
 - 2026-06 | Keeper | Xbox
+- 2026-05 | FAITH: The Unholy Trinity | Switch
 - 2026-05 | Lara Croft and the Temple of Osiris | Xbox
 - 2026-05 | Vampire Crawlers | Xbox
 - 2026-05 | Forza Horizon 6 | Xbox
@@ -28,4 +29,3 @@ Columns: date | title | platform | status | rating
 - 2026-01 | Back 4 Blood | Xbox
 - 2026-01 | Ultimate Sheep Raccoon | Xbox
 - 2026 | Stick Fight: The Game | Switch
-- 2026 | FAITH: The Unholy Trinity | Switch
