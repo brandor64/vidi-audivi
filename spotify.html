@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Spotify sign-in</title>
+<style>:root{color-scheme:light dark}body{font:17px/1.5 system-ui,sans-serif;max-width:32em;margin:12vh auto;padding:0 20px}button{font:600 17px system-ui;padding:14px 24px;border-radius:99px;border:0;background:#111;color:#fff}@media(prefers-color-scheme:dark){button{background:#fff;color:#111}}textarea{width:100%;box-sizing:border-box;font:13px/1.4 monospace;margin:16px 0}</style>
+<h1 id="h">Nothing to do here</h1><p id="p">This page is only used while connecting Spotify.</p><div id="d" hidden><textarea id="c" rows="5" readonly></textarea><button id="b">Copy the code</button></div>
+<script>
+const q=new URLSearchParams(location.search),c=q.get('code'),$=i=>document.getElementById(i);
+history.replaceState(null,'',location.pathname);
+if(c){$('h').textContent='Almost done';$('p').textContent='Copy this one-time code and paste it into your chat with Claude. It stops working after a few minutes.';$('c').value=c;$('d').hidden=false;
+$('b').onclick=async()=>{try{await navigator.clipboard.writeText(c)}catch{$('c').select();document.execCommand('copy')}$('b').textContent='Copied'}}
+else if(q.get('error')){$('h').textContent='Spotify was not connected';$('p').textContent='Nothing was shared. You can open the link again to retry.'}
+</script></html>
