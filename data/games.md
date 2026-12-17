@@ -1,31 +1,31 @@
 Columns: date | title | platform | status | rating
 
+- 2026-12 | Hades II | Xbox | | 5
+- 2026-11 | Cats on Duty | Xbox
+- 2026-10 | Neon Abyss 2 | Xbox
+- 2026-10 | DOOM Eternal | Xbox | | 5
+- 2026-10 | Warhammer 40,000: Darktide | Xbox
+- 2026-09 | Shape of Dreams | Xbox
+- 2026-09 | Shinobi: Art of Vengeance | Xbox | | 4
+- 2026-08 | Castle Crashers Remastered | Xbox
+- 2026-08 | Stray | Xbox
+- 2026-08 | Deep Rock Galactic | Xbox
+- 2026-07 | Broforce | Xbox
+- 2026-07 | Minishoot' Adventures | Xbox | | 4
+- 2026-06 | Subnautica 2 | Xbox
+- 2026-06 | Sledding Game | Xbox
+- 2026-06 | Keeper | Xbox
+- 2026-05 | Lara Croft and the Temple of Osiris | Xbox
+- 2026-05 | Vampire Crawlers | Xbox
+- 2026-05 | Forza Horizon 6 | Xbox
+- 2026-04 | Marathon | Xbox
+- 2026-04 | Totally Accurate Battle Simulator | Xbox
+- 2026-03 | Once Upon a Katamari | Xbox
+- 2026-03 | Borderlands 4 | Xbox
+- 2026-02 | to a T | Xbox
+- 2026-02 | Grounded | Xbox | | 5
+- 2026-01 | Back 4 Blood | Xbox
+- 2026-01 | Ultimate Sheep Raccoon | Xbox
 - 2026 | The Legend of Zelda: Ocarina of Time | Switch | finished | 5
 - 2026 | Stick Fight: The Game | Switch
 - 2026 | FAITH: The Unholy Trinity | Switch
-- 2026 | Ultimate Sheep Raccoon | Xbox
-- 2026 | Back 4 Blood | Xbox
-- 2026 | Grounded | Xbox | | 5
-- 2026 | to a T | Xbox
-- 2026 | Borderlands 4 | Xbox
-- 2026 | Once Upon a Katamari | Xbox
-- 2026 | Totally Accurate Battle Simulator | Xbox
-- 2026 | Marathon | Xbox
-- 2026 | Forza Horizon 6 | Xbox
-- 2026 | Vampire Crawlers | Xbox
-- 2026 | Lara Croft and the Temple of Osiris | Xbox
-- 2026 | Keeper | Xbox
-- 2026 | Sledding Game | Xbox
-- 2026 | Subnautica 2 | Xbox
-- 2026 | Minishoot' Adventures | Xbox | | 4
-- 2026 | Broforce | Xbox
-- 2026 | Deep Rock Galactic | Xbox
-- 2026 | Stray | Xbox
-- 2026 | Castle Crashers Remastered | Xbox
-- 2026 | Shinobi: Art of Vengeance | Xbox | | 4
-- 2026 | Shape of Dreams | Xbox
-- 2026 | Warhammer 40,000: Darktide | Xbox
-- 2026 | DOOM Eternal | Xbox | | 5
-- 2026 | Neon Abyss 2 | Xbox
-- 2026 | Cats on Duty | Xbox
-- 2026 | Hades II | Xbox | | 5
