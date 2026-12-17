@@ -37,7 +37,7 @@ Columns: date | series | issue | publisher | rating
 - 2026 | Lobo | #1 | DC Comics | 2.5
 - 2026 | M1: Monster Racing League | #1 | Image Comics | 2
 - 2026 | Marc Spector: Moon Knight | #1-2 | Marvel Comics | 3
-- 2026 | Marian Heretic | #4-5 | BOOM! Studios | 4
+- 2026 | Marian Heretic | #1-5 | BOOM! Studios | 3.5
 - 2026 | Minotaur | #1 | Ignition Press | 2.5
 - 2026 | Nectar | #1-4 | Vault Comics | 3
 - 2026 | Nova: Centurion | #3-5 | Marvel Comics | 3
