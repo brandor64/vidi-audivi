@@ -1,6 +1,7 @@
 Columns: date | title | platform | status | rating
 
 - 2026-12 | Hades II | Xbox | | 5
+- 2026-11 | The Legend of Zelda: Ocarina of Time | Switch 2 | finished | 5
 - 2026-11 | Cats on Duty | Xbox
 - 2026-10 | Neon Abyss 2 | Xbox
 - 2026-10 | DOOM Eternal | Xbox | | 5
@@ -26,6 +27,5 @@ Columns: date | title | platform | status | rating
 - 2026-02 | Grounded | Xbox | | 5
 - 2026-01 | Back 4 Blood | Xbox
 - 2026-01 | Ultimate Sheep Raccoon | Xbox
-- 2026 | The Legend of Zelda: Ocarina of Time | Switch | finished | 5
 - 2026 | Stick Fight: The Game | Switch
 - 2026 | FAITH: The Unholy Trinity | Switch
