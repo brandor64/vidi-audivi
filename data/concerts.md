@@ -1,7 +1,7 @@
 Columns: date | artist | venue | rating
 
 - 2026-12-09 | Elf in Concert, with the Seattle Symphony | Benaroya Hall
-- 2026-11-15 | nimino | Showbox SoDo
+- 2026-11-13 | nimino | Showbox SoDo
 - 2026-10-17 | Tinlicker | Showbox SoDo
 - 2026-10-03 | Jungle | Climate Pledge Arena
 - 2026-09-16 | Studio Ghibli in Symphony | Benaroya Hall | | best: yes
