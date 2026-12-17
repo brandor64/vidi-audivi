@@ -7,20 +7,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const color=d=>DOM[d]?`var(--${d})`:'var(--other)';
 const label=d=>DOM[d]||d.replace(/[-_]/g,' ').replace(/^./,c=>c.toUpperCase());
 
-function parseCSV(t){
-  const rows=[];let row=[],f='',q=false;
-  for(let i=0;i<t.length;i++){const c=t[i];
-    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
-    else if(c=='"')q=true;else if(c==','){row.push(f);f=''}
-    else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}
-    else f+=c}
-  if(f||row.length){row.push(f);rows.push(row)}
-  const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase());
-  return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])));
-}
 // Column aliases so the loader adapts to whatever the final file format names things
 const pick=(o,ks)=>{for(const k of ks)if(o[k])return o[k];return ''};
-const str=v=>v==null?'':Array.isArray(v)?v.join(', '):v instanceof Date?v.toISOString().slice(0,10):String(v).trim();
 // Markdown tracker files: a "Columns: date | title | rating | notes" line declares the slots,
 // then "- 2026-12-04 | Title | 5 | notes | key: value" entry lines. Year headings are for reading only.
 function parseMD(text){
@@ -39,19 +27,8 @@ function parseMD(text){
     if(o.date&&(o.title||o.series||o.album||o.artist||o.name))out.push(o)}
   return out;
 }
-function parse(name,text){
-  if(/\.(md|markdown|txt)$/i.test(name)){if(/^readme\./i.test(name))return [];return parseMD(text)}
-  if(false)return parseMD(text);
-  if(/\.ya?ml$/i.test(name)){
-    if(!window.jsyaml)throw new Error('YAML reader did not load');
-    const d=jsyaml.load(text,{schema:jsyaml.CORE_SCHEMA});
-    const arr=Array.isArray(d)?d:(d&&(d.entries||d.items))||[];
-    return arr.filter(o=>o&&typeof o=='object').map(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k.toLowerCase(),str(v)])));
-  }
-  return parseCSV(text);
-}
-function toEntries(dom,name,text){
-  return parse(name,text).map(o=>{
+function toEntries(dom,text){
+  return parseMD(text).map(o=>{
     const ds=pick(o,['date','when','watched','played','year']);
     const m=ds.match(/^(\d{4})(?:[-/.](\d{1,2}))?(?:[-/.](\d{1,2}))?/);
     if(!m)return null;
@@ -68,9 +45,7 @@ function toEntries(dom,name,text){
 
 // {"music.md": text, ...} to one list of entries
 function readFiles(files){
-  const alias={albums:'music',games:'videogames','video-games':'videogames','board-games':'boardgames'},out=[];
-  for(const[f,v]of Object.entries(files)){const k=f.replace(/\.[^.]+$/,'').toLowerCase().trim().replace(/\s+/g,'-');out.push(...toEntries(alias[k]||k,f,v))}
-  return out;
+  return Object.entries(files).flatMap(([f,text])=>toEntries(f.replace(/\.md$/,''),text));
 }
 // data/ is the read-only copy pip pushes; the query string skips stale cached copies
 async function fetchTracker(base){

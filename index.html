@@ -26,9 +26,9 @@ header.band{padding-bottom:12px}
 h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0;text-wrap:balance}
 .sub{color:var(--mute);margin:8px 0 0;max-width:60ch}
 .years{display:flex;flex-wrap:wrap;gap:6px}
-button,.btn{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-button:hover,.btn:hover{border-color:var(--ink)}
-button:focus-visible,input:focus-visible,select:focus-visible,.btn:focus-within{outline:3px solid var(--shibuya);outline-offset:2px}
+button{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--shibuya);outline-offset:2px}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .totals{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px}
 .tot b{display:block;font:700 clamp(26px,3.4vw,36px)/1 "Familjen Grotesk",sans-serif}
@@ -85,12 +85,8 @@ li.flash{outline:3px solid var(--c)}
 .meta .sw.shibuya{vertical-align:-3px}
 .badge{background:var(--c);color:var(--bg);font-weight:600;border-radius:4px;padding:0 6px}
 .empty{padding:40px 0;color:var(--mute)}
-footer.band{border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 48px;font-size:15px}
-footer h2{font-size:22px;margin:0 0 8px}
-pre{background:var(--panel);padding:12px 14px;border-radius:8px;font-size:13px;overflow-x:auto}
-.src{font-size:13px;color:var(--mute);margin-top:10px}
-.file{position:relative;display:inline-flex;align-items:center}
-.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+footer.band{border-top:2px solid var(--ink);color:var(--mute)}
+footer a{color:var(--ink);font-weight:600;display:inline-block;padding:10px 0}
 @media(max-width:700px){.row{grid-template-columns:6.2em repeat(12,minmax(0,1fr)) 2.2em}.lab{font-size:13px}.tick{width:6px;height:14px}.tick.shibuya{width:9px;height:9px}.cnt{font-size:16px}}
 @media(max-width:600px){.best ol{grid-template-columns:repeat(4,1fr);gap:6px}.tile{font-size:13px;padding:7px}.tile .cap{font-size:11px;padding:16px 5px 6px}.month{grid-template-columns:1fr}.month h2{margin-bottom:10px}.month h2 small{display:inline;margin-left:8px}ol{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.tick{transition:transform .15s}}
@@ -115,23 +111,8 @@ pre{background:var(--panel);padding:12px 14px;border-radius:8px;font-size:13px;o
   </div>
 </div></header>
 <main class="band"><div class="wrap" id="list"></div></main>
-<footer class="band"><div>
-  <h2>Load your own files</h2>
-  <p>Pick your tracker files, one per domain, named after it (movies, tv, music, videogames, boardgames, comics, concerts, shibuya, trips-events). Markdown, YAML or CSV all work, and any other name becomes its own domain. Files stay in this browser and are not uploaded.</p>
-  <span class="btn file">Choose files<input id="files" type="file" accept=".md,.markdown,.txt,.yaml,.yml,.csv" multiple></span>
-  <button id="reset" type="button" style="margin-left:6px">Back to the tracker</button>
-  <p class="src" id="srcline">Loading…</p>
-  <p class="src"><a href="lab/" style="color:inherit">Lab: other designs I'm trying out</a></p>
-</div><div>
-  <h2>File format</h2>
-  <p>A heading per year, then one line per entry: date, title, rating, notes, separated by bars. Only date and title are required; dates may be 2026-03-14, 2026-03 or left to the year heading. Extras like <code>venue: The Fillmore</code> go at the end and show on the card.</p>
-<pre>## 2026
-- 2026-03-14 | Dune: Part Two | 5 | IMAX, second time | director: Denis Villeneuve
-- 2026-04 | Hades II | | Still playing | platform: Xbox</pre>
-  <p class="src">YAML and CSV files work too.</p>
-</div></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
-<script src="tracker.js?v=1"></script>
+<footer class="band"><div class="wrap"><a href="lab/">Visit the Lab</a> <span>to see other designs for this page</span></div></footer>
+<script src="tracker.js?v=2"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -187,16 +168,11 @@ const jump=ev=>{const b=ev.target.closest('.tick,.tile');if(!b)return;q='';$('#q
 $('#strip').addEventListener('click',jump);$('#best').addEventListener('click',jump);
 $('#q').addEventListener('input',ev=>{q=ev.target.value;render()});
 $('#sort').addEventListener('change',ev=>{sort=ev.target.value;save();list()});
-$('#files').addEventListener('change',async ev=>{const fs=[...ev.target.files];if(!fs.length)return;const o={};
-  for(const f of fs)o[f.name]=await f.text();
-  try{load(o)}catch(e){$('#srcline').textContent='Could not read those files: '+e.message;return}
-  $('#srcline').textContent=`Showing your files: ${fs.map(f=>f.name).join(', ')}.`});
-$('#reset').addEventListener('click',()=>{loadMirror()});
 function save(){try{localStorage.setItem('ml-view',JSON.stringify({year,sort}))}catch(e){}}
 
 async function loadMirror(){
-  try{load(await fetchTracker('data/'));$('#srcline').textContent='Showing the tracker files.'}
-  catch(e){load({});$('#srcline').textContent='Could not load the tracker files: '+e.message}
+  try{load(await fetchTracker('data/'));}
+  catch(e){load({});$('#list').innerHTML='<p class="empty">The tracker files did not load. Try again in a minute.</p>'}
 }
 try{const v=JSON.parse(localStorage.getItem('ml-view')||'{}');if(v.year)year=v.year;if(v.sort){sort=v.sort;$('#sort').value=sort}}catch(e){}
 if(year==null)year=new Date().getFullYear();
