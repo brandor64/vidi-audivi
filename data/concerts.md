@@ -13,6 +13,7 @@ Columns: date | artist | venue | rating
 - 2026-08-09 | Wet Leg | Capitol Hill Block Party
 - 2026-08-07 | Ninajirachi | Capitol Hill Block Party | | best: yes
 - 2026-07-14 | Max Cooper | The Crocodile | | best: yes
+- 2026-06-05 | RÜFÜS DU SOL | The Gorge Amphitheatre | | best: yes | until: 2026-06-06
 - 2026-05-15 | Com Truise | Nectar Lounge
 - 2026-04-25 | Le Youth | Showbox SoDo
 - 2026-02-21 | Weval | Neumos
