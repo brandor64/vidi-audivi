@@ -25,6 +25,7 @@ Columns: date | title | platform | status | rating
 - 2026-04 | Totally Accurate Battle Simulator | Xbox
 - 2026-03 | Once Upon a Katamari | Xbox
 - 2026-03 | Borderlands 4 | Xbox
+- 2026-02 | Mario Kart World | Switch 2
 - 2026-02 | to a T | Xbox
 - 2026-02 | Grounded | Xbox | | 5 | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/962130/library_600x900.jpg
 - 2026-01 | Donkey Kong Bananza | Switch 2 | | | best: yes | cover: https://upload.wikimedia.org/wikipedia/en/0/01/Donkey_Kong_Bananza_updated_box_art.png
