@@ -1,5 +1,6 @@
 Columns: date | title | platform | status | rating
 
+- 2026 | FAITH: The Unholy Trinity | Switch
 - 2026 | Ultimate Sheep Raccoon | Xbox
 - 2026 | Back 4 Blood | Xbox
 - 2026 | Grounded | Xbox | | 5
