@@ -182,7 +182,7 @@ function toEntries(dom,name,text){
     return{dom,y,mo,dd,date:ds,title:ttl,by,
       rating:Math.max(0,Math.min(5,parseFloat(pick(o,['rating','stars','score']))||0)),
       note:pick(o,['note','notes','comment']),best:/^(yes|true|1)$/i.test(o.best||''),
-      extra:[o.season?(/^\d/.test(o.season)?'season '+o.season:o.season):'',o.publisher,o.venue&&o.city?o.venue+', '+o.city:o.venue||o.city,o.platform,o.status&&o.status!='finished'?o.status:'',o.hours?o.hours+' h':'',o.where||o.service,o.format,o.rewatch&&/^(true|yes|1)$/i.test(o.rewatch)?'rewatch':'',o.lineup||o.openers,o.finished?'finished '+o.finished:'',o.with?'with '+o.with:''].filter(Boolean),key:Math.random().toString(36).slice(2,9)};
+      extra:[o.season?(/^\d/.test(o.season)?'season '+o.season:o.season):'',o.publisher,o.venue&&o.city?o.venue+', '+o.city:o.venue||o.city,o.platform,o.players?(/player/i.test(o.players)?o.players:o.players+' players'):'',o.status&&o.status!='finished'?o.status:'',o.hours?o.hours+' h':'',o.where||o.service,o.format,o.rewatch&&/^(true|yes|1)$/i.test(o.rewatch)?'rewatch':'',o.lineup||o.openers,o.finished?'finished '+o.finished:'',o.with?'with '+o.with:''].filter(Boolean),key:Math.random().toString(36).slice(2,9)};
   }).filter(e=>e&&e.title);
 }
 
@@ -193,7 +193,7 @@ function load(files){all=[];for(const[f,v]of Object.entries(files)){const k=f.re
   doms=new Set();render()}
 const domList=()=>{const o=Object.keys(DOM).filter(d=>all.some(e=>e.dom==d));return o.concat([...new Set(all.map(e=>e.dom))].filter(d=>!DOM[d]))};
 const inYear=()=>year=='all'?all:all.filter(e=>e.y==year);
-const shown=()=>{const t=q.toLowerCase();return inYear().filter(e=>(!best||e.best)&&(!doms.size||doms.has(e.dom))&&(!t||(e.title+' '+e.by+' '+e.note).toLowerCase().includes(t)))};
+const shown=()=>{const t=q.toLowerCase();return inYear().filter(e=>(!best||e.best)&&(!doms.size||doms.has(e.dom))&&(!t||(e.title+' '+e.by+' '+e.note+' '+e.extra.join(' ')).toLowerCase().includes(t)))};
 
 function render(){
   const ys=[...new Set(all.map(e=>e.y))].sort((a,b)=>b-a);
