@@ -235,14 +235,14 @@ function render(){
 function tile(e){const cap=e.dom=='concerts'||e.dom=='trips-events';return `<li class="${esc(e.dom)}" style="--c:${color(e.dom)}"><button type="button" class="tile ${esc(e.dom)}" data-k="${e.key}" title="${esc(e.title+(e.by?', '+e.by:''))}" aria-label="${esc(e.title+(e.by?', '+e.by:'')+', '+label(e.dom))}"><span>${esc(e.title)}</span>${e.cover?`<img src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">${cap?`<span class="cap">${esc(e.title)}</span>`:''}`:''}</button></li>`}
 function card(e){return `<li id="e-${e.key}" style="--c:${color(e.dom)}"><div class="t">${esc(e.title)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}<div class="meta"><span class="d">${e.dom=='shibuya'||e.dom=='music'?`<span class="sw ${e.dom}"></span>`:''}${esc(label(e.dom))}</span>${e.best?'<span class="badge">Best of</span>':''}<span>${fmt(e)}</span>${stars(e.rating)}${e.extra.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${e.note?`<div class="note">${esc(e.note)}</div>`:''}</li>`}
 function stars(r){if(!r)return '';const h=Math.round(r*2)/2,f=Math.floor(h),x=h>f;return `<span class="stars" aria-label="${h} of 5">${'★'.repeat(f)}${x?'½':''}<span style="opacity:.25">${'★'.repeat(5-f-x)}</span></span>`}
-function fmt(e){return e.until?`${MON[e.mo-1]} ${e.dd}–${e.until.mo==e.mo?'':MON[e.until.mo-1]+' '}${e.until.dd}`:e.dd?`${MON[e.mo-1]} ${e.dd}`:e.mo?MON[e.mo-1]:'Sometime'}
+function fmt(e){return e.until?`${MON[e.mo-1]} ${e.dd}–${e.until.mo==e.mo?'':MON[e.until.mo-1]+' '}${e.until.dd}`:e.dd?`${MON[e.mo-1]} ${e.dd}`:e.mo?MON[e.mo-1]:''}
 function list(){
   const es=shown().slice().reverse().sort((a,b)=>((a.y*100+a.mo)*100+a.dd)-((b.y*100+b.mo)*100+b.dd));
   if(sort=='desc')es.reverse();
   if(!all.length){$('#list').innerHTML=`<p class="empty">Nothing logged yet.</p>`;return}
   if(!es.length){$('#list').innerHTML=`<p class="empty">Nothing matches. Try another year, domain or search.</p>`;return}
   const groups=[];for(const e of es){const g=`${e.y}-${e.mo}`;if(!groups.length||groups.at(-1).g!=g)groups.push({g,y:e.y,mo:e.mo,es:[]});groups.at(-1).es.push(e)}
-  $('#list').innerHTML=groups.map(g=>`<section class="month"><h2>${g.mo?MONL[g.mo-1]:'Undated'}${year=='all'||!g.mo?' '+g.y:''}<small>${g.es.length} ${g.es.length==1?'entry':'entries'}</small></h2><ol>${g.es.map(e=>card(e)).join('')}</ol></section>`).join('');
+  $('#list').innerHTML=groups.map(g=>`<section class="month"><h2>${g.mo?MONL[g.mo-1]:'Any time in'}${year=='all'||!g.mo?' '+g.y:''}<small>${g.es.length} ${g.es.length==1?'entry':'entries'}</small></h2><ol>${g.es.map(e=>card(e)).join('')}</ol></section>`).join('');
 }
 
 $('#years').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;year=b.dataset.y=='all'?'all':+b.dataset.y;save();render()});
