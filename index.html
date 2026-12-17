@@ -81,7 +81,8 @@ li.flash{outline:3px solid var(--c)}
 /* Shibuya sessions carry the venue logo, so they differ from albums at a glance */
 .meta .sw{width:11px;height:11px;display:inline-block;margin-right:5px;vertical-align:-1px}
 .tick.shibuya{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 15%,var(--c) 19%)}
-.tile.shibuya::after{content:"";position:absolute;bottom:9px;right:5px;width:31%;aspect-ratio:1;border-radius:5px;background:url(shibuya.png) center/cover;box-shadow:0 1px 4px rgb(0 0 0/.45)}
+.tile.stamp:not(:has(img)){justify-content:flex-start}
+.tile.shibuya::after,.tile.stamp::after{content:"";position:absolute;bottom:9px;right:5px;width:31%;aspect-ratio:1;border-radius:5px;background:url(shibuya.png) center/cover;box-shadow:0 1px 4px rgb(0 0 0/.45)}
 .sw.shibuya,.chip .sw.shibuya{width:16px;height:16px;border-radius:3px;background:url(shibuya.png) center/cover}
 .meta .sw.shibuya{vertical-align:-3px}
 .badge{background:var(--c);color:var(--bg);font-weight:600;border-radius:4px;padding:0 6px}
@@ -196,7 +197,7 @@ function toEntries(dom,name,text){
     const u=(o.until||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
     return{dom,y,mo,dd,until:u&&dd?{mo:+u[2],dd:+u[3]}:null,date:ds,title:ttl,by,
       rating:Math.max(0,Math.min(5,parseFloat(pick(o,['rating','stars','score']))||0)),
-      note:pick(o,['note','notes','comment']),best:/^(yes|true|1)$/i.test(o.best||''),cover:/^https:\/\/[^\s"'<>]+$/.test(o.cover||'')?o.cover:'',
+      note:pick(o,['note','notes','comment']),best:/^(yes|true|1)$/i.test(o.best||''),stamp:o.stamp=='shibuya',cover:/^https:\/\/[^\s"'<>]+$/.test(o.cover||'')?o.cover:'',
       extra:[o.season?(/^\d/.test(o.season)?'season '+o.season:o.season):'',o.publisher,o.venue&&o.city?o.venue+', '+o.city:o.venue||o.city,o.platform,o.players?(/player/i.test(o.players)?o.players:o.players+' players'):'',o.status&&o.status!='finished'?o.status:'',o.hours?o.hours+' h':'',o.where||o.service,o.format,o.rewatch&&/^(true|yes|1)$/i.test(o.rewatch)?'rewatch':'',o.lineup||o.openers,o.finished?'finished '+o.finished:'',o.with?'with '+o.with:''].filter(Boolean),key:Math.random().toString(36).slice(2,9)};
   }).filter(e=>e&&e.title);
 }
@@ -232,7 +233,7 @@ function render(){
   list();
 }
 // The title sits under the picture, so it shows when there is no cover or it fails to load
-function tile(e){const cap=e.dom=='concerts'||e.dom=='trips-events';return `<li class="${esc(e.dom)}" style="--c:${color(e.dom)}"><button type="button" class="tile ${esc(e.dom)}" data-k="${e.key}" title="${esc(e.title+(e.by?', '+e.by:''))}" aria-label="${esc(e.title+(e.by?', '+e.by:'')+', '+label(e.dom))}"><span>${esc(e.title)}</span>${e.cover?`<img src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">${cap?`<span class="cap">${esc(e.title)}</span>`:''}`:''}</button></li>`}
+function tile(e){const cap=e.dom=='concerts'||e.dom=='trips-events';return `<li class="${esc(e.dom)}" style="--c:${color(e.dom)}"><button type="button" class="tile ${esc(e.dom)}${e.stamp?' stamp':''}" data-k="${e.key}" title="${esc(e.title+(e.by?', '+e.by:''))}" aria-label="${esc(e.title+(e.by?', '+e.by:'')+', '+label(e.dom))}"><span>${esc(e.title)}</span>${e.cover?`<img src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">${cap?`<span class="cap">${esc(e.title)}</span>`:''}`:''}</button></li>`}
 function card(e){return `<li id="e-${e.key}" style="--c:${color(e.dom)}"><div class="t">${esc(e.title)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}<div class="meta"><span class="d">${e.dom=='shibuya'||e.dom=='music'?`<span class="sw ${e.dom}"></span>`:''}${esc(label(e.dom))}</span>${e.best?'<span class="badge">Best of</span>':''}<span>${fmt(e)}</span>${stars(e.rating)}${e.extra.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${e.note?`<div class="note">${esc(e.note)}</div>`:''}</li>`}
 function stars(r){if(!r)return '';const h=Math.round(r*2)/2,f=Math.floor(h),x=h>f;return `<span class="stars" aria-label="${h} of 5">${'★'.repeat(f)}${x?'½':''}<span style="opacity:.25">${'★'.repeat(5-f-x)}</span></span>`}
 function fmt(e){return e.until?`${MON[e.mo-1]} ${e.dd}–${e.until.mo==e.mo?'':MON[e.until.mo-1]+' '}${e.until.dd}`:e.dd?`${MON[e.mo-1]} ${e.dd}`:e.mo?MON[e.mo-1]:''}
