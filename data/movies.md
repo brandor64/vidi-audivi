@@ -1,5 +1,6 @@
 Columns: date | title | rating | where
 
+- 2026-05 | The Witch | | | best: yes | cover: https://upload.wikimedia.org/wikipedia/en/b/bf/The_Witch_poster.png
 - 2026-05 | Hoppers
 - 2026-05 | Weapons | | | best: yes | cover: https://upload.wikimedia.org/wikipedia/en/6/6d/Weapons_film_2025.jpeg
 - 2026-03 | The Secret Agent
