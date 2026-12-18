@@ -22,3 +22,7 @@ Columns: date | artist | album | rating
 - 2026 | James Grant | 25 Years Of Anjuna Mixed By James Grant
 - 2026 | Anjunadeep | Anjunadeep The Yearbook 2025
 - 2026 | Monolink | The Beauty Of It All
+- 2025-09 | Weval | CHOROPHOBIA
+- 2025 | Sasha | LUZoSCURA
+- 2025 | Kendrick Lamar | GNX
+- 2025 | Doechii | Alligator Bites Never Heal
