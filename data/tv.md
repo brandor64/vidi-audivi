@@ -8,3 +8,19 @@ Columns: date | title | season | status | rating
 - 2026-06 | Hacks | 5 | finished
 - 2026-03 | Fallout | 2 | finished
 - 2026-01 | The Night Manager | 2 | finished
+- 2025-12 | Silo | 2 | finished
+- 2025-11 | The Wheel of Time | 3 | finished
+- 2025-10 | The Mandalorian | 2 | finished
+- 2025-10 | The Mandalorian | 1 | finished
+- 2025-09 | The White Lotus | 3 | finished
+- 2025-09 | The Day of the Jackal | 1 | finished
+- 2025-08 | Andor | 2 | finished
+- 2025-07 | Hacks | 4 | finished
+- 2025-06 | Power Rangers | | finished
+- 2025-05 | The Lord of the Rings: The Rings of Power | 1 | finished
+- 2025-05 | Fallout | 1 | finished | | best: yes
+- 2025-04 | Slow Horses | 4 | finished
+- 2025-03 | Severance | 2 | finished
+- 2025-02 | Dept. Q | 1 | finished
+- 2025-01 | The Witcher | 4 | finished
+- 2025-01 | Agatha All Along | 1 | finished | | best: yes
