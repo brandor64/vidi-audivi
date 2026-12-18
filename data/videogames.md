@@ -121,3 +121,11 @@ Columns: date | title | platform | status | rating
 - 2023-01 | Dead Cells | Xbox
 - 2023-01 | Hot Wheels Unleashed | Xbox
 - 2023-01 | High On Life | Xbox
+- 2022-11 | Halo Infinite | Xbox
+- 2022-10 | Minecraft Dungeons | Xbox
+- 2022-08 | Tunic | Xbox | | | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/553420/library_600x900.jpg
+- 2022-07 | Call of Duty: Black Ops Cold War | Xbox
+- 2022-05 | Teenage Mutant Ninja Turtles: Shredder's Revenge | Xbox
+- 2022-04 | Cult of the Lamb | Xbox | | | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/1313140/library_600x900.jpg
+- 2022-02 | OlliOlli World | Xbox
+- 2022-01 | Gundam Evolution | Xbox
