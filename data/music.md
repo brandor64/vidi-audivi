@@ -41,3 +41,14 @@ Columns: date | artist | album | rating
 - 2024-03 | BRONSON | BRONSON
 - 2024-03 | Sultan + Shepard | Endless, Dawn
 - 2024-02 | Tinlicker | Cold Enough For Snow
+- 2023-10 | Pyramid | Signals
+- 2023-08 | Mindchatter | DREAM SOUP
+- 2023-06 | NEIL FRANCES | There is no Neil Frances
+- 2023-04 | James Grant, Jody Wisternoff | Anjunadeep 14
+- 2023-03 | Big Wild | Superdream
+- 2023-02 | Marsh | Endless
+- 2023-02 | Gorillaz | Cracker Island
+- 2023-02 | Dave DK | Val Maira | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/a79e4d44cce9ae215ad559b3c4829ba4/500x500-000000-80-0-0.jpg
+- 2023-02 | SOFI TUKKER | WET TENNIS
+- 2023-02 | Amtrac | Extra Time
+- 2023-01 | Weval | Don't Lose Time | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/a60759dc87d1c3c4a37160c9997d021f/500x500-000000-80-0-0.jpg
