@@ -85,8 +85,8 @@ li.flash{outline:3px solid var(--c)}
 .meta .sw.shibuya{vertical-align:-3px}
 .badge{background:var(--c);color:var(--bg);font-weight:600;border-radius:4px;padding:0 6px}
 .empty{padding:40px 0;color:var(--mute)}
-footer.band{border-top:2px solid var(--ink);color:var(--mute)}
-footer a{color:var(--ink);font-weight:600;display:inline-block;padding:10px 0}
+.labline{margin:14px 0 4px;color:var(--mute)}
+.labline a{color:var(--ink);font-weight:600;display:inline-block;padding:10px 0}
 @media(max-width:700px){.row{grid-template-columns:6.2em repeat(12,minmax(0,1fr)) 2.2em}.lab{font-size:13px}.tick{width:6px;height:14px}.tick.shibuya{width:9px;height:9px}.cnt{font-size:16px}}
 @media(max-width:600px){.best ol{grid-template-columns:repeat(4,1fr);gap:6px}.tile{font-size:13px;padding:7px}.tile .cap{font-size:11px;padding:16px 5px 6px}.month{grid-template-columns:1fr}.month h2{margin-bottom:10px}.month h2 small{display:inline;margin-left:8px}ol{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.tick{transition:transform .15s}}
@@ -103,6 +103,7 @@ footer a{color:var(--ink);font-weight:600;display:inline-block;padding:10px 0}
   </div>
   <div class="totals" id="totals"></div>
   <section class="best" id="best" hidden></section>
+  <p class="labline"><a href="lab/">Visit the Lab</a> to see other designs for this page</p>
   <div class="scroll"><div class="strip" id="strip" style="min-width:520px"></div></div>
   <div class="tools">
     <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
@@ -111,7 +112,6 @@ footer a{color:var(--ink);font-weight:600;display:inline-block;padding:10px 0}
   </div>
 </div></header>
 <main class="band"><div class="wrap" id="list"></div></main>
-<footer class="band"><div class="wrap"><a href="lab/">Visit the Lab</a> <span>to see other designs for this page</span></div></footer>
 <script src="tracker.js?v=3"></script>
 <script>
 {
