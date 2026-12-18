@@ -21,3 +21,12 @@ Columns: date | artist | album | rating
 - 2026-01 | Radiohead | In Rainbows
 - 2026-01 | Massive Attack | Mezzanine | 5 | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/85abbdc3ed4a7b94ace97f868fe70f63/500x500-000000-80-0-0.jpg
 - 2026 | Kamasi Washington | The Epic, Volume 3
+- 2025-11 | Tom Waits | Swordfishtrombones
+- 2025-10 | ODESZA | The Last Goodbye
+- 2025-09 | Nine Inch Nails | The Downward Spiral
+- 2025-07 | Air | Moon Safari
+- 2025-06 | Tame Impala | Currents
+- 2025-05 | Pink Floyd | Animals
+- 2025-03 | Pink Floyd | Live at Pompeii
+- 2025-02 | Pink Floyd | The Dark Side of the Moon
+- 2025-01 | Radiohead | A Moon Shaped Pool
