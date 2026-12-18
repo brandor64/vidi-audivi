@@ -1,5 +1,6 @@
 Columns: date | title | rating | where
 
+- 2026-11-26 | Spider-Man: No Way Home
 - 2026-10-24 | Avengers: Infinity War
 - 2026-09 | Howl's Moving Castle
 - 2026-08 | Disclosure Day
