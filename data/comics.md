@@ -19,9 +19,7 @@ Columns: date | series | issue | publisher | rating
 - 2026-06 | If Destruction Be Our Lot | #2-5 | Image Comics | 3
 - 2026-06 | It's Jeff: Brand New Week | #1 | Marvel Comics | 2.5
 - 2026-06 | M1: Monster Racing League | #1 | Image Comics | 2
-- 2026-06 | Rook: Exodus | #10 | Image Comics | 3.5
 - 2026-06 | The Trillion Dollar Kid | #1 | Image Comics | 3
-- 2026-06 | White House Robot Romance | #3 | DSTLRY | 2.5
 - 2026-05 | Innards | #1-4 | Ignition Press | 3.5
 - 2026-05 | Lenore: Ghost Story | #1 | Titan Comics | 2
 - 2026-05 | Odin | #1 | Image Comics | 2
@@ -30,7 +28,6 @@ Columns: date | series | issue | publisher | rating
 - 2026-04 | Head Lopper | #1 | Image Comics | 5 | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/38/15/54/38155490-b068-1a72-d7fe-421282f18aed/cover.jpg/600x600bb.jpg
 - 2026-04 | Lenore: Muffin Else Matters | #1 | Titan Comics | 2
 - 2026-04 | Red Roots | #1 | Image Comics | 4
-- 2026-04 | Viking Moon | #3-5 | Image Comics | 3
 - 2026-04 | Escape | #1-8 | Image Comics | 4 | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/44/1d/76/441d762d-0201-2967-a6b8-29173a712e9a/escape-vol-1-cover.jpg/600x600bb.jpg
 - 2026-03 | Batman: Dark Patterns | TP | DC Comics | 3.5
 - 2026-03 | Dead Teenagers | #1-2 | Oni Press | 2.5
@@ -40,7 +37,6 @@ Columns: date | series | issue | publisher | rating
 - 2026-03 | Lenore: Blood and Money | #1 | Titan Comics | 2
 - 2026-03 | Lobo | #1 | DC Comics | 2.5
 - 2026-03 | Nectar | #1-4 | Vault Comics | 3
-- 2026-03 | The Seasons | #9-10 | Image Comics | 4
 - 2026-03 | The Sentry | #1, #3 | Marvel Comics | 3.5
 - 2026-03 | Usagi Yojimbo: Kaitō '84 | #1-3 | Dark Horse Comics | 3
 - 2026-02 | Cyclops | #1 | Marvel Comics | 2.5
@@ -51,22 +47,44 @@ Columns: date | series | issue | publisher | rating
 - 2026-02 | Lenore: Curse of the Beebee Yaga | #1 | Titan Comics | 3
 - 2026-02 | Marc Spector: Moon Knight | #1-2 | Marvel Comics | 3
 - 2026-02 | The Florida Hippopotamus Cocaine Massacre | #1 | Mad Cave Studios | 3
-- 2026-01 | Absolute Martian Manhunter | #8-12 | DC Comics | 4
-- 2026-01 | Absolute Superman | #15-17 | DC Comics | 3.5
-- 2026-01 | Absolute Wonder Woman | #16-17, #20-23, 2026 Annual #1 | DC Comics | 3.5
 - 2026-01 | Arcadia | #2-7 | Ignition Press | 3
-- 2026-01 | Batman | #5-7, #10-11 | DC Comics | 3.5
 - 2026-01 | Carmen Red Claw: Belly of the Beast | #1 | Dark Horse Comics | 3
 - 2026-01 | Cyberpunk 2077: Chrome | #1-4 | Dark Horse Comics | 2.5
 - 2026-01 | Drome | HC | First Second Books | 5 | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/5c/b6/a0/5cb6a0b6-6dd7-966a-07d3-e63817fa6a80/9781250450364.jpg/600x600bb.jpg
 - 2026-01 | Everything Dead & Dying | #5 | Image Comics | 4.5
 - 2026-01 | Marian Heretic | #1-5 | BOOM! Studios | 3.5
-- 2026-01 | Nova: Centurion | #3-5 | Marvel Comics | 3
 - 2026-01 | Planet Death | #1-2 | Bad Idea Comics | 3
 - 2026-01 | Planet Death Planet-Sized Edition | #1 | Bad Idea Comics | 4
-- 2026-01 | Save Now | #0, #3 | Bad Idea Comics | 2
-- 2026-01 | Teenage Mutant Ninja Turtles | #14-18 | IDW Publishing | 3
-- 2026-01 | Teenage Mutant Ninja Turtles: Shredder | #4-5 | IDW Publishing | 2.5
-- 2026-01 | Transformers | #28-29 | Image Comics | 3.5
-- 2026-01 | We're Taking Everyone Down with Us | #1-6 | Image Comics | 4 | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/a9/53/8a/a9538aee-343d-7353-343c-4447f1a5843b/cover.jpg/600x600bb.jpg
 - 2026-01 | Wiccan: Witches' Road | #2 | Marvel Comics | 2
+- 2025-12 | Black Magick
+- 2025-11 | Tokyo Ghost
+- 2025-11 | New Gods
+- 2025-10 | Planetary | | | | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication/v4/a3/43/fe/a343fe81-4564-ddb5-b2f6-2f679fe4eda4/PLNTRYv4_cover.jpg/600x600bb.jpg
+- 2025-09 | Voice Said Kill
+- 2025-09 | Casey Jones
+- 2025-08 | Tongues | | | | best: yes
+- 2025-07 | The Moon Is Following Us
+- 2025-07 | Power Fantasy
+- 2025-06 | Ghost Pepper
+- 2025-06 | White House Robot Romance | #3 | DSTLRY | 2.5 | best: yes
+- 2025-06 | Rook: Exodus | #10 | Image Comics | 3.5
+- 2025-05 | Robo Wolf | #1-2
+- 2025-05 | Moon Knight Vol. 1: From the Dead | TP | Marvel Comics | | best: yes
+- 2025-04 | Do a Powerbomb
+- 2025-04 | Viking Moon | #3-5 | Image Comics | 3
+- 2025-03 | Resurrection Man | | | | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication/v4/fe/ab/8b/feab8b69-c36b-c3f3-b7c8-16f9f5ac6beb/RMNDAv1_cover.jpg/600x600bb.jpg
+- 2025-03 | Kaya | | | | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/ce/3c/51/ce3c5195-91a0-bf02-79eb-b3cf43d7c31c/kaya-2022-24-cover.jpg/600x600bb.jpg
+- 2025-03 | The Seasons | #9-10 | Image Comics | 4
+- 2025-02 | Dawnrunner
+- 2025-01 | Power Rangers x Teenage Mutant Ninja Turtles
+- 2025-01 | Beneath the Trees Where Nobody Sees
+- 2025-01 | Save Now | #0, #3 | Bad Idea Comics | 2
+- 2025-01 | Absolute Superman | #15-17 | DC Comics | 3.5
+- 2025-01 | Teenage Mutant Ninja Turtles: Shredder | #4-5 | IDW Publishing | 2.5
+- 2025-01 | Transformers | #28-29 | Image Comics | 3.5
+- 2025-01 | Nova: Centurion | #3-5 | Marvel Comics | 3
+- 2025-01 | We're Taking Everyone Down with Us | #1-6 | Image Comics | 4 | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/a9/53/8a/a9538aee-343d-7353-343c-4447f1a5843b/cover.jpg/600x600bb.jpg
+- 2025-01 | Absolute Martian Manhunter | #8-12 | DC Comics | 4 | best: yes
+- 2025-01 | Teenage Mutant Ninja Turtles | #14-18 | IDW Publishing | 3 | best: yes
+- 2025-01 | Absolute Wonder Woman | #16-17, #20-23, 2026 Annual #1 | DC Comics | 3.5 | best: yes
+- 2025-01 | Batman | #5-7, #10-11 | DC Comics | 3.5 | best: yes

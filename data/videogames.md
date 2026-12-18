@@ -33,33 +33,39 @@ Columns: date | title | platform | status | rating
 - 2026-01 | Ultimate Sheep Raccoon | Xbox
 - 2025-12 | Death and Taxes | Xbox
 - 2025-12 | Back 4 Blood | Xbox
+- 2025-11 | Hades II | Switch | | | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/1145350/library_600x900.jpg
 - 2025-11 | Freshly Frosted | Xbox
 - 2025-11 | Borderlands 4 | Xbox
 - 2025-11 | Deadzone: Rogue | Xbox
 - 2025-10 | BALL x PIT | Xbox
 - 2025-10 | Kombinera | Xbox
 - 2025-10 | Monster Train 2 | Xbox
+- 2025-09 | Undertale | Switch
 - 2025-09 | Hades | Xbox | | | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/library_600x900.jpg
-- 2025-09 | Grounded | Xbox
+- 2025-09 | Grounded | Xbox | | | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/962130/library_600x900.jpg
 - 2025-08 | Plants vs. Zombies: Garden Warfare 2 | Xbox
 - 2025-08 | Gears 5 | Xbox
 - 2025-08 | Tony Hawk's Pro Skater 3 + 4 | Xbox
+- 2025-07 | Mini Motorways | Switch
 - 2025-07 | Crypt Custodian | Xbox
 - 2025-07 | Heavenly Bodies | Xbox
 - 2025-07 | Clair Obscur: Expedition 33 | Xbox
 - 2025-06 | Just Shapes & Beats | Xbox
 - 2025-06 | Rain World | Xbox
-- 2025-05 | Blue Prince | Xbox
+- 2025-05 | The Legend of Zelda: Echoes of Wisdom | Switch
+- 2025-05 | Blue Prince | Xbox | | | best: yes
 - 2025-05 | SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated | Xbox
 - 2025-05 | Spyro Reignited Trilogy | Xbox
 - 2025-04 | Apex Legends | Xbox
 - 2025-04 | 33 Immortals | Xbox
 - 2025-04 | Indiana Jones and the Great Circle | Xbox
+- 2025-03 | Animal Well | Switch | | | best: yes
 - 2025-03 | DREDGE | Xbox
 - 2025-03 | Ultimate Chicken Horse | Xbox
 - 2025-02 | Lonely Mountains: Snow Riders | Xbox
 - 2025-02 | Subnautica | Xbox | | | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/264710/library_600x900.jpg
 - 2025-02 | Starbound | Xbox
+- 2025-01 | Katana Zero | Switch
 - 2025-01 | Marvel Rivals | Xbox
 - 2025-01 | SUPERHOT: MIND CONTROL DELETE | Xbox | | | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/690040/library_600x900.jpg
 - 2025-01 | Wildfrost | Xbox
