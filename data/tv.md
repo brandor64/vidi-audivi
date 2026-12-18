@@ -18,7 +18,7 @@ Columns: date | title | season | status | rating
 - 2025-07 | Hacks | 4 | finished
 - 2025-06 | Power Rangers | | finished
 - 2025-05 | The Lord of the Rings: The Rings of Power | 1 | finished
-- 2025-05 | Fallout | 1 | finished | | best: yes
+- 2025-05 | Fallout | 1 | finished | | best: yes | cover: https://upload.wikimedia.org/wikipedia/en/7/76/Fallout_%282024_TV_series%29.jpg
 - 2025-04 | Slow Horses | 4 | finished
 - 2025-03 | Severance | 2 | finished
 - 2025-02 | Dept. Q | 1 | finished
