@@ -1,5 +1,6 @@
 Columns: date | title | rating | where
 
+- 2026-06 | Predator: Badlands
 - 2026-05 | Sinister
 - 2026-05 | The Super Mario Galaxy Movie
 - 2026-05 | The Witch | | | best: yes | cover: https://upload.wikimedia.org/wikipedia/en/b/bf/The_Witch_poster.png
