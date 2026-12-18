@@ -17,3 +17,15 @@ Columns: date | artist | venue | rating
 - 2026-05-15 | Com Truise | Nectar Lounge
 - 2026-04-25 | Le Youth | Showbox SoDo
 - 2026-02-21 | Weval | Neumos
+- 2025-10-17 | Kaytranada | Climate Pledge Arena
+- 2025-10-17 | Justice | Climate Pledge Arena
+- 2025-10-09 | Big Wild | Showbox SoDo
+- 2025-09-27 | Tycho (as ISO50) | WaMu Theater
+- 2025-09-27 | Polo & Pan | WaMu Theater
+- 2025-09-26 | Two Lanes | Neumos
+- 2025-09 | Jon Batiste | Chateau Ste. Michelle
+- 2025-08-02 | Foreign Family Collective 10th anniversary | Pioneer Square
+- 2025-07-30 | Jacob Collier | Remlinger Farms
+- 2025-03-08 | Mild Minds | Neumos
+- 2025-02-28 | Lane 8 | WaMu Theater | | best: yes | cover: https://cdn-images.dzcdn.net/images/artist/6f5e2e00d6c331be514fa43dd71af062/500x500-000000-80-0-0.jpg
+- 2025-01-21 | Jamie xx | WaMu Theater
