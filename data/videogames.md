@@ -80,7 +80,7 @@ Columns: date | title | platform | status | rating
 - 2024-07 | Titanfall 2 | Xbox
 - 2024-07 | Minecraft Dungeons | Xbox
 - 2024-06 | Dead Space | Xbox | | | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/1693980/library_600x900.jpg
-- 2024-06 | Balatro | Xbox | | | best: yes
+- 2024-06 | Balatro | Xbox | | | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/2379780/library_600x900.jpg
 - 2024-05 | Kingdom Two Crowns | Xbox
 - 2024-05 | A Short Hike | Xbox
 - 2024-05 | Autonauts | Xbox
