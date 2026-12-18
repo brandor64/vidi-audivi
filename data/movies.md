@@ -1,5 +1,6 @@
 Columns: date | title | rating | where
 
+- 2026-08 | Disclosure Day
 - 2026-06 | Predator: Badlands
 - 2026-05 | Sinister
 - 2026-05 | The Super Mario Galaxy Movie
