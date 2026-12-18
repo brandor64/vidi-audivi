@@ -95,3 +95,29 @@ Columns: date | title | platform | status | rating
 - 2024-01 | Geometry Wars 2: Retro Evolved | Xbox
 - 2024-01 | SpiderHeck | Xbox
 - 2024-01 | Armored Core VI: Fires of Rubicon | Xbox
+- 2023-12 | Kingdom Two Crowns | Xbox | | | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/701160/library_600x900.jpg
+- 2023-12 | Goat Simulator 3 | Xbox
+- 2023-11 | Unravel Two | Xbox
+- 2023-11 | Endless Dungeon | Xbox
+- 2023-10 | Untitled Goose Game | Xbox | | | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/837470/library_600x900.jpg
+- 2023-10 | Coral Island | Xbox
+- 2023-09 | Wild Hearts | Xbox
+- 2023-09 | Chicory: A Colorful Tale | Xbox
+- 2023-08 | COCOON | Xbox
+- 2023-08 | Autonauts | Xbox
+- 2023-07 | Plants vs. Zombies | Xbox
+- 2023-07 | Apex Legends | Xbox
+- 2023-07 | Starfield | Xbox
+- 2023-06 | Sonic Frontiers | Xbox
+- 2023-06 | Celeste | Xbox | | | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/504230/library_600x900.jpg
+- 2023-05 | Battletoads | Xbox
+- 2023-05 | Diablo IV | Xbox
+- 2023-04 | Loop Hero | Xbox
+- 2023-04 | Valheim | Xbox | | | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/892970/library_600x900.jpg
+- 2023-03 | Titanfall 2 | Xbox
+- 2023-03 | Sea of Thieves | Xbox
+- 2023-02 | Gato Roboto | Xbox
+- 2023-02 | Vampire Survivors | Xbox
+- 2023-01 | Dead Cells | Xbox
+- 2023-01 | Hot Wheels Unleashed | Xbox
+- 2023-01 | High On Life | Xbox
