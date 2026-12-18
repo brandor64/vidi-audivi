@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Media Log by Year</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Barlow+Condensed:wght@600;700&family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tracker.css?v=1">
 <style>
 /* VOICE everyday: a personal log, calm and dense, made to be skimmed
@@ -83,6 +83,24 @@ li.flash{outline:3px solid var(--c)}
 .tile.shibuya::after,.tile.stamp::after{content:"";position:absolute;bottom:9px;right:5px;width:31%;aspect-ratio:1;border-radius:5px;background:url(shibuya.png) center/cover;box-shadow:0 1px 4px rgb(0 0 0/.45)}
 .sw.shibuya,.chip .sw.shibuya{width:16px;height:16px;border-radius:3px;background:url(shibuya.png) center/cover}
 .meta .sw.shibuya{vertical-align:-3px}
+/* The shelf: best of face out, everything else is a spine */
+.shelves{--row:186px;--board:18px;margin:22px calc(-1 * max(5vw,16px)) 0;background:#5f8a94;color:#fff;padding:18px 0 6px;font:600 16px/1.2 "Barlow Condensed",sans-serif}
+.shelves>h2{font:600 clamp(28px,4vw,40px)/1.05 Fraunces,serif;margin:0 max(5vw,16px) 14px;letter-spacing:0}
+.shelves>h2 small{display:block;font:600 16px "Barlow Condensed",sans-serif;margin-top:4px;opacity:.9}
+.shelves h3{display:inline-block;margin:0 max(5vw,16px) 8px;font:700 16px/1 "Barlow Condensed",sans-serif;background:#e8c77a;color:#37270f;padding:6px 11px;border-radius:3px;box-shadow:inset 0 0 0 1px #b08f43}
+.shelves section{margin:0 0 26px}
+.shelf{display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-start;gap:var(--board) 2px;padding:0 max(5vw,16px) var(--board);background:repeating-linear-gradient(#0000 0 var(--row),#dba765 var(--row) calc(var(--row) + 5px),#b98246 calc(var(--row) + 5px) calc(var(--row) + var(--board)));box-shadow:0 10px 12px -8px rgb(0 0 0/.45)}
+.it{all:unset;cursor:pointer;height:var(--row);display:flex;align-items:flex-end;transition:transform .15s}
+.it:hover{transform:translateY(-8px)}.it:focus-visible{outline:3px solid #fff}
+.sp{height:var(--h);width:var(--w);background:var(--k);color:var(--t);writing-mode:vertical-rl;display:flex;align-items:center;padding:9px 0;border-radius:2px 2px 0 0;font-size:var(--f);line-height:1;box-shadow:inset 2px 0 0 rgb(255 255 255/.22),inset -3px 0 4px rgb(0 0 0/.28);overflow:hidden}
+.sp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:0}
+.sp.band::after{content:"";margin-top:auto;width:100%;height:12px;background:var(--t);opacity:.75;flex:none}
+.fc{height:var(--h);width:var(--w);margin:0 7px;background:var(--c);position:relative;box-shadow:3px 2px 7px rgb(0 0 0/.45);padding:10px;font-weight:700;font-size:19px;line-height:1.05;overflow:hidden;color:#fff}
+.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.fc img:not(.on),.fc img:not(.on)+.cap{opacity:0}
+.fc .cap{position:absolute;left:0;right:0;bottom:0;padding:20px 8px 7px;font-size:16px;background:linear-gradient(transparent,rgb(0 0 0/.78))}
+.fc.stamp::after{content:"";position:absolute;bottom:8px;right:6px;width:30%;aspect-ratio:1;border-radius:5px;background:url(shibuya.png) center/cover;box-shadow:0 1px 4px rgb(0 0 0/.45)}
+@media(max-width:560px){.shelves{--row:172px}.sq{width:146px!important;height:146px!important}}
 .badge{background:var(--c);color:var(--bg);font-weight:600;border-radius:4px;padding:0 6px}
 .empty{padding:40px 0;color:var(--mute)}
 .labline{margin:14px 0 4px;color:var(--mute)}
@@ -102,7 +120,7 @@ li.flash{outline:3px solid var(--c)}
     <div class="years" id="years" role="group" aria-label="Year"></div>
   </div>
   <div class="totals" id="totals"></div>
-  <section class="best" id="best" hidden></section>
+  <section class="shelves" id="best" hidden></section>
   <p class="labline"><a href="lab/">Visit the Lab</a> to see other designs for this page</p>
   <div class="scroll"><div class="strip" id="strip" style="min-width:520px"></div></div>
   <div class="tools">
@@ -141,11 +159,22 @@ function render(){
       MON.map((_,i)=>`<div class="cell">${es.filter(e=>e.mo==i+1).map(e=>`<button class="tick ${esc(d)}" data-k="${e.key}" title="${esc(e.title)}" aria-label="${esc(e.title)}" style="${sh.has(e.key)?'':'opacity:.25'}"></button>`).join('')}</div>`).join('')+
       `<div class="cnt">${es.length}</div></div>`}).join('');
   $('#chips').innerHTML=`<button type="button" class="chip" data-d="" aria-pressed="${!doms.size&&!best}">All</button>`+(yr.some(e=>e.best)?`<button type="button" class="chip" data-best aria-pressed="${best}">Best of</button>`:'')+dl.map(d=>`<button type="button" class="chip" data-d="${esc(d)}" aria-pressed="${doms.has(d)}" style="--c:${color(d)}"><span class="sw ${esc(d)}"></span>${esc(label(d))}</button>`).join('');
-  const bs=yr.filter(e=>e.best&&(!doms.size||doms.has(e.dom))).sort((a,b)=>(b.y*1e4+b.mo*100+b.dd)-(a.y*1e4+a.mo*100+a.dd));
-  $('#best').hidden=best||!bs.length;
-  $('#best').innerHTML=`<h2>Best of ${year=='all'?'all years':year}</h2><ol>${bs.map(tile).join('')}</ol>`;
+  const bs=yr.filter(e=>!doms.size||doms.has(e.dom)).sort((a,b)=>(b.y*1e4+b.mo*100+b.dd)-(a.y*1e4+a.mo*100+a.dd));
+  $('#best').hidden=!bs.length;
+  $('#best').innerHTML=`<h2>The ${year=='all'?'':year+' '}shelf<small>Everything from ${year=='all'?'every year':'the year'}. The best of face out; tap anything to find it below.</small></h2>${shelf(bs,['music','shibuya','concerts','videogames','boardgames','movies','tv','comics','trips-events',...dl.filter(d=>!SIZE[d])])}`;
   list();
 }
+// The shelf: one shelf per category; best of face out with their cover, everything else is a spine
+const INKS=[['#1f2a44','#f2e6c8'],['#c8402f','#fff0dc'],['#efe6d2','#2a2723'],['#e2a12b','#2b1c08'],['#2f6b4f','#e9f2d9'],['#15151a','#f4c542'],['#7a3b69','#fbe3ee'],['#d8dde0','#20303c'],['#2b7fa3','#eef8fb'],['#8c2430','#f6dfc0'],['#f07f4f','#2a1208'],['#46506b','#e6eaf5']];
+// spine height, width, text size; face-out width, height
+const SIZE={music:[160,15,14,156,156],shibuya:[160,15,14,156,156],comics:[160,15,13,108,164],videogames:[146,21,14,112,160],boardgames:[160,40,21,146,146],movies:[156,20,14,108,160],tv:[156,28,15,108,160],concerts:[150,24,15,124,160],'trips-events':[150,24,15,124,160]};
+const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt())>>>0;return h};
+function shelf(es,dl){let last=-1;
+  return dl.map(d=>{const g=es.filter(e=>e.dom==d);if(!g.length)return '';const[h,w,f,fw,fh]=SIZE[d]||SIZE.movies;
+    return `<section style="--c:${color(d)}"><h3>${esc(label(d))}</h3><div class="shelf">${g.map(e=>{const n=hash(e.title);let c=n%INKS.length;if(c==last)c=(c+5)%INKS.length;last=c;const[k,t]=INKS[c];
+      const say=esc(e.title+(e.by?', '+e.by:'')+', '+label(e.dom)),cap=e.dom=='concerts'||e.dom=='trips-events';
+      return `<button type="button" class="it tile" data-k="${e.key}" title="${say}" aria-label="${say}">${e.best?`<span class="fc${fw==fh?' sq':''}${e.dom=='shibuya'||e.stamp?' stamp':''}" style="--w:${fw}px;--h:${fh}px;width:${fw}px;height:${fh}px">${esc(e.title)}${e.cover?`<img src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">${cap?`<span class="cap">${esc(e.title)}</span>`:''}`:''}</span>`
+        :`<span class="sp${n%3?'':' band'}" style="--k:${k};--t:${t};--f:${f}px;--h:${h+(n>>4)%16}px;--w:${w+(n>>8)%7}px"><span>${esc(e.title)}</span></span>`}</button>`}).join('')}</div></section>`}).join('')}
 // The title sits under the picture, so it shows when there is no cover or it fails to load
 function tile(e){const cap=e.dom=='concerts'||e.dom=='trips-events';return `<li class="${esc(e.dom)}" style="--c:${color(e.dom)}"><button type="button" class="tile ${esc(e.dom)}${e.stamp?' stamp':''}" data-k="${e.key}" title="${esc(e.title+(e.by?', '+e.by:''))}" aria-label="${esc(e.title+(e.by?', '+e.by:'')+', '+label(e.dom))}"><span>${esc(e.title)}</span>${e.cover?`<img src="${esc(e.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">${cap?`<span class="cap">${esc(e.title)}</span>`:''}`:''}</button></li>`}
 function card(e){return `<li id="e-${e.key}" style="--c:${color(e.dom)}"><div class="t">${esc(e.title)}</div>${e.by?`<div class="by">${esc(e.by)}</div>`:''}<div class="meta"><span class="d">${e.dom=='shibuya'||e.dom=='music'?`<span class="sw ${e.dom}"></span>`:''}${esc(label(e.dom))}</span>${e.best?'<span class="badge">Best of</span>':''}<span>${fmt(e)}</span>${stars(e.rating)}${e.extra.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${e.note?`<div class="note">${esc(e.note)}</div>`:''}</li>`}
