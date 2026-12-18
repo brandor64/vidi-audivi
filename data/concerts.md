@@ -4,7 +4,7 @@ Columns: date | artist | venue | rating
 - 2026-11-13 | nimino | Showbox SoDo
 - 2026-10-17 | Tinlicker | Showbox SoDo
 - 2026-10-03 | Jungle | Climate Pledge Arena
-- 2026-09-16 | Studio Ghibli in Symphony | Benaroya Hall | | best: yes
+- 2026-09-16 | Studio Ghibli in Symphony | Benaroya Hall | | best: yes | cover: https://us-west-2.graphassets.com/clxv0xbp5090m08mwbzwv6q5l/auto_image/cmodc9z2xd89x07lq4e0tb2dx
 - 2026-09-13 | Marsh | Group Therapy 700, The Gorge Amphitheatre | | best: yes | cover: https://cdn-images.dzcdn.net/images/artist/5227fb5e658d9c6608701212583ba9af/500x500-000000-80-0-0.jpg
 - 2026-09-13 | Ben Böhmer | Group Therapy 700, The Gorge Amphitheatre
 - 2026-09-13 | HANA | Group Therapy 700, The Gorge Amphitheatre
