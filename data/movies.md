@@ -1,6 +1,7 @@
 Columns: date | title | rating | where
 
 - 2026-11-26 | Spider-Man: No Way Home
+- 2026-11 | Shang-Chi and the Legend of the Ten Rings | | | best: yes | cover: https://upload.wikimedia.org/wikipedia/en/7/74/Shang-Chi_and_the_Legend_of_the_Ten_Rings_poster.jpeg
 - 2026-10-24 | Avengers: Infinity War
 - 2026-09 | Howl's Moving Castle
 - 2026-08 | Disclosure Day
