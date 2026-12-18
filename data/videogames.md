@@ -53,13 +53,13 @@ Columns: date | title | platform | status | rating
 - 2025-06 | Just Shapes & Beats | Xbox
 - 2025-06 | Rain World | Xbox
 - 2025-05 | The Legend of Zelda: Echoes of Wisdom | Switch
-- 2025-05 | Blue Prince | Xbox | | | best: yes
+- 2025-05 | Blue Prince | Xbox | | | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/1569580/library_600x900.jpg
 - 2025-05 | SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated | Xbox
 - 2025-05 | Spyro Reignited Trilogy | Xbox
 - 2025-04 | Apex Legends | Xbox
 - 2025-04 | 33 Immortals | Xbox
 - 2025-04 | Indiana Jones and the Great Circle | Xbox
-- 2025-03 | Animal Well | Switch | | | best: yes
+- 2025-03 | Animal Well | Switch | | | best: yes | cover: https://cdn.cloudflare.steamstatic.com/steam/apps/813230/library_600x900.jpg
 - 2025-03 | DREDGE | Xbox
 - 2025-03 | Ultimate Chicken Horse | Xbox
 - 2025-02 | Lonely Mountains: Snow Riders | Xbox

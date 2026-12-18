@@ -84,7 +84,7 @@ Columns: date | series | issue | publisher | rating
 - 2025-01 | Transformers | #28-29 | Image Comics | 3.5
 - 2025-01 | Nova: Centurion | #3-5 | Marvel Comics | 3
 - 2025-01 | We're Taking Everyone Down with Us | #1-6 | Image Comics | 4 | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/a9/53/8a/a9538aee-343d-7353-343c-4447f1a5843b/cover.jpg/600x600bb.jpg
-- 2025-01 | Absolute Martian Manhunter | #8-12 | DC Comics | 4 | best: yes
-- 2025-01 | Teenage Mutant Ninja Turtles | #14-18 | IDW Publishing | 3 | best: yes
-- 2025-01 | Absolute Wonder Woman | #16-17, #20-23, 2026 Annual #1 | DC Comics | 3.5 | best: yes
-- 2025-01 | Batman | #5-7, #10-11 | DC Comics | 3.5 | best: yes
+- 2025-01 | Absolute Martian Manhunter | #8-12 | DC Comics | 4 | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/65/c4/3e/65c43e7b-d011-0fab-4611-90e3eb3fc514/T2416800018301.jpg/600x600bb.jpg
+- 2025-01 | Teenage Mutant Ninja Turtles | #14-18 | IDW Publishing | 3 | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication/v4/3c/0d/71/3c0d718f-c8d6-155f-177d-1e070e172916/TMNT01-covA.jpg/600x600bb.jpg
+- 2025-01 | Absolute Wonder Woman | #16-17, #20-23, 2026 Annual #1 | DC Comics | 3.5 | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/9e/2a/6b/9e2a6bd8-0953-79e0-3915-598ff4b5638a/T2406400018301.jpg/600x600bb.jpg
+- 2025-01 | Batman | #5-7, #10-11 | DC Comics | 3.5 | best: yes | cover: https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/bf/a2/b4/bfa2b4cb-4d72-340f-026b-1040583537d0/T2439700015001.jpg/600x600bb.jpg
