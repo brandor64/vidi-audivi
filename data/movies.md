@@ -1,5 +1,6 @@
 Columns: date | title | rating | where
 
+- 2026-10-24 | Avengers: Infinity War
 - 2026-09 | Howl's Moving Castle
 - 2026-08 | Disclosure Day
 - 2026-06 | Predator: Badlands
