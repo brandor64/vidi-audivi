@@ -23,6 +23,6 @@ Columns: date | artist | album | rating
 - 2026 | Anjunadeep | Anjunadeep The Yearbook 2025
 - 2026 | Monolink | The Beauty Of It All
 - 2025-09 | Weval | CHOROPHOBIA
+- 2025-02 | Kendrick Lamar | GNX | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/da5256ff8cacfe9ad90521f6e3792259/500x500-000000-80-0-0.jpg
 - 2025 | Sasha | LUZoSCURA
-- 2025 | Kendrick Lamar | GNX
 - 2025 | Doechii | Alligator Bites Never Heal
