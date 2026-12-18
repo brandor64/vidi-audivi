@@ -17,8 +17,24 @@ Columns: date | title | rating | where
 - 2026-01 | Train Dreams | | | best: yes | cover: https://upload.wikimedia.org/wikipedia/en/5/58/Train_Dreams_poster.jpeg
 - 2026-01 | The Smashing Machine
 - 2026-01 | Bugonia
-- 2026-01 | Frankenstein
 - 2026-01 | Marty Supreme
 - 2026-01 | One Battle After Another
 - 2026 | Doctor Strange
 - 2026 | Guardians of the Galaxy
+- 2025-12 | Hocus Pocus
+- 2025-11 | Migration
+- 2025-10 | A Minecraft Movie
+- 2025-10 | Frankenstein
+- 2025-09 | F1
+- 2025-08 | Nosferatu
+- 2025-08 | Thunderbolts* | | | best: yes | cover: https://upload.wikimedia.org/wikipedia/en/9/90/Thunderbolts%2A_poster.jpg
+- 2025-07 | Superman
+- 2025-06 | The Lobster | | | best: yes | cover: https://upload.wikimedia.org/wikipedia/en/9/9d/The_Lobster_%282015%29_poster.jpg
+- 2025-05 | Elio
+- 2025-05 | Spider-Man: Into the Spider-Verse
+- 2025-04 | KPop Demon Hunters | | | best: yes | cover: https://upload.wikimedia.org/wikipedia/en/9/93/KPDHposter.jpeg
+- 2025-03 | Sinners
+- 2025-03 | The Substance
+- 2025-02 | Anora | | | best: yes | cover: https://upload.wikimedia.org/wikipedia/en/2/2b/Anora_%282024_film%29_poster.jpg
+- 2025-01 | The Fall Guy
+- 2025-01 | It Follows
