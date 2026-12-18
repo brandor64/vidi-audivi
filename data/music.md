@@ -27,3 +27,17 @@ Columns: date | artist | album | rating
 - 2025-07 | Doechii | Alligator Bites Never Heal
 - 2025-03 | Sasha | LUZoSCURA
 - 2025-02 | Kendrick Lamar | GNX | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/da5256ff8cacfe9ad90521f6e3792259/500x500-000000-80-0-0.jpg
+- 2024-12 | Sasha | LUZoSCURA
+- 2024-11 | NEIL FRANCES | It's All a Bit Fuzzy
+- 2024-10 | Caribou | Honey
+- 2024-09 | Lane 8 | Childish | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/6e0a72be28097f6b38e20d51523064b7/500x500-000000-80-0-0.jpg
+- 2024-09 | Jamie xx | In Waves | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/c7f33de976b4c3465e2a5b230906c98e/500x500-000000-80-0-0.jpg
+- 2024-08 | Tycho | Infinite Health
+- 2024-07 | Tycho | All Back To: Tycho (DJ Mix) | | best: yes | cover: https://cdn-images.dzcdn.net/images/cover/79a7be6e2925f0aa871fc1d9203ffb99/500x500-000000-80-0-0.jpg
+- 2024-05 | Jody Wisternoff, James Grant | Anjunadeep 15
+- 2024-03 | Four Tet | Three
+- 2024-03 | George Georgia | Constellations
+- 2024-03 | Golden Features | Sisyphus
+- 2024-03 | BRONSON | BRONSON
+- 2024-03 | Sultan + Shepard | Endless, Dawn
+- 2024-02 | Tinlicker | Cold Enough For Snow
