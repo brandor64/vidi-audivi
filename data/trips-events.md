@@ -1,5 +1,6 @@
 Columns: date | title | until | where | rating
 
+- 2026-12-18 | Trip to Ventura, CA | 2026-12-21 | Ventura, CA
 - 2026-12-12 | Xmas burlesque | | Can Can, Seattle
 - 2026-09-04 | PAX West | 2026-09-05 | Seattle Convention Center
 - 2026-08-21 | Hood Canal | 2026-08-24

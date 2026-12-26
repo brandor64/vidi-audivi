@@ -1,5 +1,6 @@
 Columns: date | title | players | where | rating
 
+- 2026 | Frantic | 2-8
 - 2026 | Dutch Blitz | 2-8
 - 2026 | Flip 7 | 2-15
 - 2026 | Clank! | 2-4
